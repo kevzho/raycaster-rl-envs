@@ -1,0 +1,66 @@
+"""Case registry. A case = scenario base documents + a list of one-fact edits + a gold answer.
+
+Building every variant as "base + edits" is what makes the contrastive pairs
+trustworthy: validate_cases.py can prove the two cases in a pair differ in
+exactly one line.
+"""
+from __future__ import annotations
+
+import copy
+from dataclasses import dataclass, field
+
+from . import scenario_a, scenario_b, scenario_c
+
+SCENARIOS = [scenario_a, scenario_b, scenario_c]
+
+DOC_TITLES = {
+    "oos_notice": "OOS notice (what was reported)",
+    "analyst_worksheet": "Analyst worksheet (sample/standard prep, equipment used, comments)",
+    "reference_standard_log": "Reference standard inventory and usage log",
+    "instrument_log": "Instrument calibration / status log",
+    "system_suitability": "System suitability results for the sequence",
+    "chromatography_data": "Chromatography injection sequence and results",
+    "batch_record_summary": "Manufacturing batch record summary and deviations",
+    "product_history": "Historical results for this product",
+}
+
+
+@dataclass
+class Case:
+    case_id: str
+    scenario: str
+    title: str
+    docs: dict[str, str]
+    gold: dict
+    explanation: str
+    edits: list = field(default_factory=list)
+
+
+def _apply_edits(base: dict[str, str], edits) -> dict[str, str]:
+    docs = copy.deepcopy(base)
+    for doc_id, old, new in edits:
+        count = docs[doc_id].count(old)
+        if count != 1:
+            raise ValueError(f"edit target must occur exactly once in {doc_id}, found {count}: {old!r}")
+        docs[doc_id] = docs[doc_id].replace(old, new)
+    return docs
+
+
+def load_cases() -> dict[str, Case]:
+    cases = {}
+    for sc in SCENARIOS:
+        for case_id, v in sc.VARIANTS.items():
+            cases[case_id] = Case(
+                case_id=case_id,
+                scenario=sc.SCENARIO,
+                title=sc.TITLE,
+                docs=_apply_edits(sc.BASE_DOCS, v["edits"]),
+                gold=v["gold"],
+                explanation=v["explanation"],
+                edits=v["edits"],
+            )
+    return cases
+
+
+def load_pairs() -> list[dict]:
+    return [p for sc in SCENARIOS for p in sc.PAIRS]

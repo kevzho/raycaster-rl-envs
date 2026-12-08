@@ -1,16 +1,12 @@
-# Raycaster project: RL environments that test judgment
+# raycaster-rl-envs
 
-Tasks that check whether a model notices the one detail that doesn't fit, looks before it acts,
-and changes its answer only when the evidence changes. Each task pairs two near-identical cases
-(**contrastive pairs**) and uses a reward that a computer can check.
+Small RL environments that test **judgment**: does the model notice the one detail that doesn't
+fit, look before it acts, and change its answer only when the evidence changes? Every task uses
+**contrastive pairs**, two near-identical cases that differ in one fact, and a reward that a
+computer can check.
 
-| Folder | Project (from the menu) | Status |
+| Environment | Domain | Status |
 |---|---|---|
-| [`task_1/`](task_1/) | **Priority:** a verifiable-reward RL environment for manufacturing quality (lab error or real product problem, for an out-of-spec result) | Working v0.1: 8 cases, 5 pairs, baselines |
-| `task_2/` | Domains where correctness checks itself (a CTF-style security task, or flagging problems in finance filings) | Not started |
-| `task_3/` | Stretch: claims checked against a public source (WHO TB data, PubChem, ClinicalTrials.gov) | Not started |
-| `task_4/` | Just for fun: astrology (plausible but wrong claims) | Not started |
-
-Start with [`task_1/README.md`](task_1/README.md).
+| [`envs/oos_investigation/`](envs/oos_investigation/) | Manufacturing quality: an out-of-spec lab result. Is it a lab error (retest) or a real product problem (open a Phase II investigation)? | v0.1: 8 cases, 5 pairs, baselines, Claude runner |
 
 All products, batches and people in the cases are fictional.

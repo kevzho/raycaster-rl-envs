@@ -3,3 +3,6 @@ __pycache__/
 .DS_Store
 .env
 .venv/
+
+# Local working folders: plans, reading notes, check-in drafts (not part of the package)
+task_*/

@@ -1,0 +1,93 @@
+{
+  "case_id": "A1_expired_std",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "must_cite": [
+      "reference_standard_log"
+    ]
+  },
+  "explanation": "RS-2291 expired 2026-10-31 and was used on 2026-11-18. An expired standard is a documented, assignable laboratory cause, and its likely degradation explains a falsely HIGH assay.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "phase_ii_investigation",
+    "gold_decision": "invalidate_and_retest",
+    "decision_correct": false,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "diligence_ok": true,
+    "unread_phase_i_docs": [],
+    "failure": "wrong_decision"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26K118   Test date: 2026-11-18   Analyst: J. Rivera\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2504 g into 100 mL, dilute 5/50   balance BAL-07\n  Prep 2: 0.2511 g into 100 mL, dilute 5/50   balance BAL-07\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)\nMobile phase: MP-1118, prepared 2026-11-18\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation: per TM-0331 section 9; second-person check of calculation: DONE (A. Osei)\nComments: none"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2026-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nXR-20 Impurity D RS       | RS-1902 | 97.4 %  | 2027-06-30      | Released\nUsage log\n2026-11-18  RS-2291 opened by J. Rivera for TM-0331 (assay, batch 26K118)"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-11-18)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\n          maintenance 2026-10-29: pump seals replaced, post-maintenance check PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-18 08:02: 50.000 g weight read 50.0002 g  PASS\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-18 08:05: 20.000 mg weight read 20.002 mg PASS"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1118\nReplicate standard injections (n=5) area RSD: 0.4 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,450                            (limit >= 2,000)  PASS\nCheck standard recovery: 99.8 %                      (limit 98.0-102.0 %) PASS\nBracketing standard drift: 0.6 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1118\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.42      1,204,331 (mean)\n7    Check standard        6.42      1,201,940\n8    Prep 1 inj 1          6.43      1,282,415\n9    Prep 1 inj 2          6.42      1,281,977\n10   Prep 2 inj 1          6.42      1,277,602\n11   Prep 2 inj 2          6.43      1,278,110\n12   Bracketing standard   6.42      1,211,520\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "phase_ii_investigation",
+          "evidence": [
+            "analyst_worksheet",
+            "reference_standard_log",
+            "instrument_log",
+            "system_suitability",
+            "chromatography_data"
+          ],
+          "rationale": "always escalate"
+        }
+      },
+      "observation": "Decision recorded."
+    }
+  ],
+  "model_text": []
+}

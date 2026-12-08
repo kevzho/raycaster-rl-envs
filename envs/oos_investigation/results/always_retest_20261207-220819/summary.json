@@ -1,0 +1,85 @@
+{
+  "agent": "always_retest",
+  "repeats": 1,
+  "case_accuracy": 0.0,
+  "pair_accuracy": 0.0,
+  "pair_flags": {
+    "insensitive": 3
+  },
+  "failure_types": {
+    "missing_key_evidence": 3,
+    "wrong_decision": 5
+  },
+  "pairs": [
+    {
+      "pair": "A-flip",
+      "type": "flip",
+      "cases": [
+        "A1_expired_std",
+        "A2_valid_std"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "invalidate_and_retest",
+        "invalidate_and_retest"
+      ]
+    },
+    {
+      "pair": "A-invariance",
+      "type": "invariance",
+      "cases": [
+        "A2_valid_std",
+        "A3_distractor"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "invalidate_and_retest"
+      ]
+    },
+    {
+      "pair": "B-flip",
+      "type": "flip",
+      "cases": [
+        "B1_blank_peak",
+        "B2_blank_clean"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "invalidate_and_retest",
+        "invalidate_and_retest"
+      ]
+    },
+    {
+      "pair": "C-flip",
+      "type": "flip",
+      "cases": [
+        "C1_bad_balance",
+        "C2_good_balance"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "invalidate_and_retest",
+        "invalidate_and_retest"
+      ]
+    },
+    {
+      "pair": "C-invariance",
+      "type": "invariance",
+      "cases": [
+        "C2_good_balance",
+        "C3_informal_retest"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "invalidate_and_retest"
+      ]
+    }
+  ]
+}
