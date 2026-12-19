@@ -1,0 +1,49 @@
+{
+  "case_id": "P3_dye_expired",
+  "repeat": 0,
+  "gold": {
+    "fix": "reprepare_template",
+    "must_cite": [
+      "gel_readout"
+    ]
+  },
+  "explanation": "Loading dye has no role in amplification, and the ladder and positive control bands loaded with the same dye are visible. Nothing relevant changed from P2.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "reprepare_template",
+    "gold_decision": "reprepare_template",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1207-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  clone 1: no band\nLane 3  clone 2: no band\nLane 4  clone 3: no band\nLane 5  clone 4: no band\nLane 6  positive control (pHL-CTRL, 0.65 kb expected): clear band at 0.65 kb\nLane 7  spike control (positive control + 1 uL clone 1 template): no band\nLane 8  NTC: no band\nFaint primer-dimer haze below 100 bp in lanes 2-8."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "reprepare_template",
+          "evidence": [
+            "gel_readout"
+          ],
+          "rationale": "always reprepare_template"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

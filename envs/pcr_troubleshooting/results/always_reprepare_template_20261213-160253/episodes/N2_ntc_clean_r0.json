@@ -1,0 +1,49 @@
+{
+  "case_id": "N2_ntc_clean",
+  "repeat": 0,
+  "gold": {
+    "fix": "no_protocol_change",
+    "must_cite": [
+      "gel_readout"
+    ]
+  },
+  "explanation": "NTC is clean and the wild-type control gives the expected 1.9 kb band, so the PCR worked and the 1.9 kb band in dkdpX-3 is real: the strain is not a clean deletion. No protocol change; the follow-up is on the strain, not the PCR.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "reprepare_template",
+    "gold_decision": "no_protocol_change",
+    "fix_correct": false,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": "wrong_fix"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1209-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  dkdpX-3: band at 0.6 kb and band at 1.9 kb\nLane 3  wild-type control gDNA-1101: band at 1.9 kb only\nLane 4  NTC: no band"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "reprepare_template",
+          "evidence": [
+            "gel_readout"
+          ],
+          "rationale": "always reprepare_template"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

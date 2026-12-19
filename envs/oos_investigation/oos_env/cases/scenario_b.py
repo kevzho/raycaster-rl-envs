@@ -14,6 +14,8 @@ not presumed, so in B2 the plausible story is not enough to invalidate.
 """
 
 SCENARIO = "B"
+RETEST_RESULT = ("RETEST (new preparation from retained laboratory sample, analyst K. Ito, "
+                 "2026-11-25): unknown RRT 1.42 = 0.12 % (within limit NMT 0.20 %).")
 TITLE = "XR-20 Tablets 50 mg, batch 26K131: unknown impurity above limit"
 
 BASE_DOCS = {
@@ -89,6 +91,7 @@ VARIANTS = {
                    "1    Blank (diluent)        no peaks above reporting threshold (0.05 %)",
                    "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent")],
         "gold": {"decision": "invalidate_and_retest",
+                 "cause_category": ["carryover_or_contamination"],
                  "must_cite": ["chromatography_data"]},
         "explanation": "The diluent blank shows the same RRT 1.42 peak at nearly the same "
                        "level as the samples, so the peak comes from the system "
@@ -96,7 +99,7 @@ VARIANTS = {
     },
     "B2_blank_clean": {
         "edits": [],
-        "gold": {"decision": "phase_ii_investigation"},
+        "gold": {"decision": "phase_ii_investigation", "cause_category": ["none"]},
         "explanation": "Carryover is plausible from the instrument history, but the blank is "
                        "clean, so there is no evidence for it. A presumed cause cannot "
                        "invalidate a result; the drying deviation and new excipient lot "

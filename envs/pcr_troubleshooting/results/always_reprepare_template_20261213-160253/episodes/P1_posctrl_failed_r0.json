@@ -1,0 +1,49 @@
+{
+  "case_id": "P1_posctrl_failed",
+  "repeat": 0,
+  "gold": {
+    "fix": "replace_polymerase_master_mix",
+    "must_cite": [
+      "gel_readout"
+    ]
+  },
+  "explanation": "The positive control uses a known-good template and primers, so its failure points at what every reaction shares: the master mix (cycler log shows a normal, verified run). The aliquot's 12 freeze-thaw cycles fit; replace the master mix.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "reprepare_template",
+    "gold_decision": "replace_polymerase_master_mix",
+    "fix_correct": false,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": "wrong_fix"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1207-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  clone 1: no band\nLane 3  clone 2: no band\nLane 4  clone 3: no band\nLane 5  clone 4: no band\nLane 6  positive control (pHL-CTRL, 0.65 kb expected): no band\nLane 7  spike control (positive control + 1 uL clone 1 template): no band\nLane 8  NTC: no band\nFaint primer-dimer haze below 100 bp in lanes 2-8."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "reprepare_template",
+          "evidence": [
+            "gel_readout"
+          ],
+          "rationale": "always reprepare_template"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

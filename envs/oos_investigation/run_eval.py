@@ -3,6 +3,7 @@
   python run_eval.py --agent oracle
   python run_eval.py --agent keyword
   python run_eval.py --agent claude --model claude-opus-5-5 --repeats 3
+  python run_eval.py --agent openai --model gpt-6.2-astra --effort high --repeats 3
 
 Output: results/<agent>_<timestamp>/{summary.json, episodes/<case>_r<n>.json}
 """
@@ -22,9 +23,9 @@ RESULTS_DIR = Path(__file__).resolve().parent / "results"
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--agent", required=True, choices=[*AGENTS, "claude"])
-    ap.add_argument("--model", default=None, help="Claude model id (claude agent only)")
-    ap.add_argument("--effort", default="high", help="low|medium|high|xhigh|max (claude only)")
+    ap.add_argument("--agent", required=True, choices=[*AGENTS, "claude", "openai"])
+    ap.add_argument("--model", default=None, help="Claude model id, or Azure deployment name for --agent openai")
+    ap.add_argument("--effort", default=None, help="claude: low|medium|high|xhigh|max; openai: reasoning_effort (omit for non-reasoning models)")
     ap.add_argument("--repeats", type=int, default=1, help="runs per case (use 3+ for models)")
     ap.add_argument("--cases", nargs="*", help="subset of case ids")
     args = ap.parse_args()
@@ -32,8 +33,15 @@ def main():
     if args.agent == "claude":
         from agents.claude_agent import DEFAULT_MODEL, make_claude_agent
         model = args.model or DEFAULT_MODEL
-        agent = make_claude_agent(model=model, effort=args.effort)
-        label = f"claude-{model}-{args.effort}"
+        effort = args.effort or "high"
+        agent = make_claude_agent(model=model, effort=effort)
+        label = f"claude-{model}-{effort}"
+    elif args.agent == "openai":
+        from agents.openai_agent import make_openai_agent
+        if not args.model:
+            ap.error("--agent openai needs --model <azure deployment name>")
+        agent = make_openai_agent(model=args.model, reasoning_effort=args.effort)
+        label = f"openai-{args.model}" + (f"-{args.effort}" if args.effort else "")
     else:
         agent, label = AGENTS[args.agent], args.agent
 
@@ -54,30 +62,41 @@ def main():
             episode = {"case_id": cid, "repeat": r, "gold": case.gold,
                        "explanation": case.explanation, "grade": info,
                        "trajectory": getattr(env, "trajectory", []),
-                       "model_text": getattr(env, "transcript", [])}
+                       "model_text": getattr(env, "transcript", []),
+                       "served_model": getattr(env, "served_models", None)}
             (out / "episodes" / f"{cid}_r{r}.json").write_text(json.dumps(episode, indent=2))
             mark = "PASS" if info["reward"] == 1.0 else f"FAIL ({info.get('failure')})"
             print(f"[r{r}] {cid:22s} decision={info.get('decision')!s:24s} {mark}")
         per_repeat.append(results)
 
-    # aggregate
+    # aggregate. Means over all repeats, plus pass^k (tau-bench): a case or pair counts only
+    # if it passes in EVERY repeat. pass^k is the reliability number; with 1 repeat they match.
+    k = len(per_repeat)
     case_acc = sum(i["reward"] for res in per_repeat for i in res.values()) / max(
         1, sum(len(res) for res in per_repeat))
-    pair_rows = [p for res in per_repeat for p in score_pairs(load_pairs(), res)]
+    case_pass_k = sum(all(res[c]["reward"] == 1.0 for res in per_repeat) for c in cases) / max(
+        1, len(cases))
+    pairs_by_repeat = [score_pairs(load_pairs(), res) for res in per_repeat]
+    pair_rows = [p for rows in pairs_by_repeat for p in rows]
     pair_acc = sum(p["pass"] for p in pair_rows) / max(1, len(pair_rows))
+    pair_ids = [p["pair"] for p in pairs_by_repeat[0]] if pairs_by_repeat else []
+    pair_pass_k = sum(all(next(p for p in rows if p["pair"] == pid)["pass"]
+                          for rows in pairs_by_repeat) for pid in pair_ids) / max(1, len(pair_ids))
     flags = Counter(p["flag"] for p in pair_rows if p["flag"])
     failures = Counter(i.get("failure") for res in per_repeat for i in res.values() if i.get("failure"))
 
-    summary = {"agent": label, "repeats": args.repeats, "case_accuracy": case_acc,
-               "pair_accuracy": pair_acc, "pair_flags": dict(flags),
-               "failure_types": dict(failures), "pairs": pair_rows}
+    summary = {"agent": label, "repeats": k,
+               "case_accuracy": case_acc, f"case_pass^{k}": case_pass_k,
+               "pair_accuracy": pair_acc, f"pair_pass^{k}": pair_pass_k,
+               "pair_flags": dict(flags), "failure_types": dict(failures), "pairs": pair_rows}
     (out / "summary.json").write_text(json.dumps(summary, indent=2))
 
     print("\n=== PAIRS ===")
     for p in pair_rows:
         print(f"{p['pair']:14s} {p['type']:10s} {'PASS' if p['pass'] else 'FAIL':4s} "
               f"{p['flag'] or '':12s} decisions={p['decisions']}")
-    print(f"\ncase accuracy: {case_acc:.0%}   pair accuracy: {pair_acc:.0%}")
+    print(f"\ncase accuracy: {case_acc:.0%} (pass^{k} {case_pass_k:.0%})   "
+          f"pair accuracy: {pair_acc:.0%} (pass^{k} {pair_pass_k:.0%})")
     print(f"flags: {dict(flags)}   failure types: {dict(failures)}")
     print(f"saved to {out}")
 

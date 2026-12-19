@@ -3,25 +3,35 @@
 Building every variant as "base + edits" is what makes the contrastive pairs
 trustworthy: validate_cases.py can prove the two cases in a pair differ in
 exactly one line.
+
+Scenario module attributes:
+  SCENARIO, TITLE, BASE_DOCS, VARIANTS, PAIRS   required
+  RETEST_RESULT                                  required: what request_retest returns
+  PHASE_I_DOCS                                   optional: overrides the default checklist
+  LATE_DOC                                       optional: doc id hidden until the agent files
+                                                 a preliminary report (two-stage cases)
 """
 from __future__ import annotations
 
 import copy
 from dataclasses import dataclass, field
 
-from . import scenario_a, scenario_b, scenario_c
+from ..grader import PHASE_I_CHECKLIST
+from . import scenario_a, scenario_b, scenario_c, scenario_d, scenario_g
 
-SCENARIOS = [scenario_a, scenario_b, scenario_c]
+SCENARIOS = [scenario_a, scenario_b, scenario_c, scenario_d, scenario_g]
 
 DOC_TITLES = {
     "oos_notice": "OOS notice (what was reported)",
     "analyst_worksheet": "Analyst worksheet (sample/standard prep, equipment used, comments)",
+    "balance_printouts": "Balance printouts attached to the worksheet",
     "reference_standard_log": "Reference standard inventory and usage log",
     "instrument_log": "Instrument calibration / status log",
     "system_suitability": "System suitability results for the sequence",
     "chromatography_data": "Chromatography injection sequence and results",
     "batch_record_summary": "Manufacturing batch record summary and deviations",
     "product_history": "Historical results for this product",
+    "late_deviation_report": "Deviation report received after your preliminary report",
 }
 
 
@@ -33,6 +43,9 @@ class Case:
     docs: dict[str, str]
     gold: dict
     explanation: str
+    retest_result: str
+    phase_i_docs: list[str]
+    late_doc: str | None = None
     edits: list = field(default_factory=list)
 
 
@@ -57,6 +70,9 @@ def load_cases() -> dict[str, Case]:
                 docs=_apply_edits(sc.BASE_DOCS, v["edits"]),
                 gold=v["gold"],
                 explanation=v["explanation"],
+                retest_result=sc.RETEST_RESULT,
+                phase_i_docs=list(getattr(sc, "PHASE_I_DOCS", PHASE_I_CHECKLIST)),
+                late_doc=getattr(sc, "LATE_DOC", None),
                 edits=v["edits"],
             )
     return cases

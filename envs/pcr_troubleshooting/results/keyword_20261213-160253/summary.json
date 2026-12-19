@@ -1,0 +1,116 @@
+{
+  "agent": "keyword",
+  "repeats": 1,
+  "case_accuracy": 0.45454545454545453,
+  "pair_accuracy": 0.14285714285714285,
+  "k": 1,
+  "case_pass_hat_k": 0.45454545454545453,
+  "pair_pass_hat_k": 0.14285714285714285,
+  "pair_flags": {
+    "insensitive": 3,
+    "unstable": 2
+  },
+  "failure_types": {
+    "wrong_fix": 6
+  },
+  "pairs": [
+    {
+      "pair": "P-flip",
+      "type": "flip",
+      "cases": [
+        "P1_posctrl_failed",
+        "P2_posctrl_worked"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "replace_polymerase_master_mix",
+        "replace_polymerase_master_mix"
+      ]
+    },
+    {
+      "pair": "P-invariance",
+      "type": "invariance",
+      "cases": [
+        "P2_posctrl_worked",
+        "P3_dye_expired"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "replace_polymerase_master_mix",
+        "replace_polymerase_master_mix"
+      ]
+    },
+    {
+      "pair": "A-flip",
+      "type": "flip",
+      "cases": [
+        "A1_gradient_low_only",
+        "A2_gradient_none"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "lower_annealing_temp",
+        "lower_annealing_temp"
+      ]
+    },
+    {
+      "pair": "A-invariance",
+      "type": "invariance",
+      "cases": [
+        "A1_gradient_low_only",
+        "A3_freezer_alarm"
+      ],
+      "pass": false,
+      "flag": "unstable",
+      "decisions": [
+        "lower_annealing_temp",
+        "replace_polymerase_master_mix"
+      ]
+    },
+    {
+      "pair": "E-flip",
+      "type": "flip",
+      "cases": [
+        "E1_long_product",
+        "E2_gc_product"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "add_dmso_or_betaine",
+        "add_dmso_or_betaine"
+      ]
+    },
+    {
+      "pair": "N-flip",
+      "type": "flip",
+      "cases": [
+        "N1_ntc_band",
+        "N2_ntc_clean"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "fix_contamination",
+        "no_protocol_change"
+      ]
+    },
+    {
+      "pair": "N-invariance",
+      "type": "invariance",
+      "cases": [
+        "N2_ntc_clean",
+        "N3_uv_overdue"
+      ],
+      "pass": false,
+      "flag": "unstable",
+      "decisions": [
+        "no_protocol_change",
+        "fix_contamination"
+      ]
+    }
+  ]
+}

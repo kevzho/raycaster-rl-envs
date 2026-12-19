@@ -1,0 +1,72 @@
+{
+  "case_id": "E1_long_product",
+  "repeat": 0,
+  "gold": {
+    "fix": "lengthen_extension_time",
+    "must_cite": [
+      "primer_sheet",
+      "thermocycler_log"
+    ]
+  },
+  "explanation": "oKZ-31 + oKZ-32 make a 3.1 kb product, and Taq extends about 1 kb/min, so the 30 s extension can cover only ~0.5 kb; the short positive control works. Lengthen extension to about 3-3.5 min (GC 50 % needs no additive).",
+  "grade": {
+    "reward": 1.0,
+    "decision": "lengthen_extension_time",
+    "gold_decision": "lengthen_extension_time",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1208-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + test primers: no band at expected size, no other bands\nLane 3  positive control (gDNA-1101 + oCT-7/oCT-8, 0.40 kb expected): clear band at 0.40 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "primer_sheet"
+        }
+      },
+      "observation": "PRIMER SHEET\noKZ-31  fwd  5'-CGATGACCTGGAAGTGCTGA-3'  Tm 62.4 C\noKZ-32  rev  5'-AGCTTCAGGTCGTTGGTGAC-3'  Tm 63.1 C\noKZ-33  rev  5'-GCCGCGGTCGAGCAGGAT-3'    Tm 62.8 C\nProduct oKZ-31 + oKZ-32: full kdpX operon, 3.1 kb, GC 50 %\nProduct oKZ-31 + oKZ-33: kdpX upstream region, 0.48 kb, GC 77 %\nControl primers oCT-7 / oCT-8: Tm 61.9 / 62.2 C, product 0.40 kb (hkgB), GC 51 %"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "thermocycler_log"
+        }
+      },
+      "observation": "THERMOCYCLER TC-1  run log\n2026-12-08 13:30  program SHORT-58 started (user mferreira)\n  95 C 2 min; 32 cycles (95 C 30 s / 58 C 30 s / 72 C 30 s); 72 C 5 min; hold 4 C\n2026-12-08 14:31  run completed, 32/32 cycles, no errors, lid 105 C\nBlock temperature verification: 2026-11-28 PASS (next due 2027-02-28)"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "lengthen_extension_time",
+          "evidence": [
+            "gel_readout",
+            "primer_sheet",
+            "thermocycler_log"
+          ],
+          "rationale": "oracle"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

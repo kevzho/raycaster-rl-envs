@@ -1,0 +1,49 @@
+{
+  "case_id": "A2_gradient_none",
+  "repeat": 0,
+  "gold": {
+    "fix": "redesign_primers",
+    "must_cite": [
+      "notebook_entry"
+    ]
+  },
+  "explanation": "The primers already failed across the whole 50-66 C range on reference gDNA while control primers worked in the same gradient, so no annealing temperature rescues them and template and mix are fine. Redesign the primers.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "reprepare_template",
+    "gold_decision": "redesign_primers",
+    "fix_correct": false,
+    "evidence_ok": false,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": "wrong_fix"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1204-02  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + oKZ-21/22 (1.2 kb expected): no band\nLane 3  positive control (gDNA-1101 + oCT-5/oCT-6, 0.65 kb expected): clear band at 0.65 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "reprepare_template",
+          "evidence": [
+            "gel_readout"
+          ],
+          "rationale": "always reprepare_template"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

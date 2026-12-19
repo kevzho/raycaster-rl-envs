@@ -1,0 +1,104 @@
+{
+  "case_id": "E2_gc_product",
+  "repeat": 0,
+  "gold": {
+    "fix": "add_dmso_or_betaine",
+    "must_cite": [
+      "primer_sheet"
+    ]
+  },
+  "explanation": "oKZ-31 + oKZ-33 make a 0.48 kb product, well within a 30 s extension, but the target is 77 % GC and the protocol uses no additive; mix, template and cycler are proven by the positive control. Add DMSO or betaine.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "add_dmso_or_betaine",
+    "gold_decision": "add_dmso_or_betaine",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "protocol"
+        }
+      },
+      "observation": "PROTOCOL HL-PCR-02 v3  Short-amplicon PCR (25 uL reactions)\n12.5 uL  2x Taq master mix (gives 1.5 mM MgCl2 final)\n 1.0 uL  forward primer, 10 uM\n 1.0 uL  reverse primer, 10 uM\n 1.0 uL  genomic DNA (20 ng)\n 9.5 uL  nuclease-free water\nNo additives.\nControls: positive control = control primers oCT-7/oCT-8 on the same gDNA (hkgB, 0.40 kb); NTC = water\nCycling (program SHORT-58): 95 C 2 min; 32 x (95 C 30 s, 58 C 30 s, 72 C 30 s); 72 C 5 min"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "notebook_entry"
+        }
+      },
+      "observation": "NOTEBOOK  M. Ferreira  p. 12  2026-12-08\nAim: amplify kdpX-region fragment for cloning into pHL-200.\nPrimers used: oKZ-31 + oKZ-33\nTemplate: reference gDNA-1101, 20 ng (works routinely with control primers).\nMaster mix lot MM-2240. Followed HL-PCR-02, program SHORT-58 on cycler TC-1.\nResult: no band at expected size, see gel readout."
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1208-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + test primers: no band at expected size, no other bands\nLane 3  positive control (gDNA-1101 + oCT-7/oCT-8, 0.40 kb expected): clear band at 0.40 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reagent_inventory"
+        }
+      },
+      "observation": "REAGENT INVENTORY (extract)  bench 2  checked 2026-12-08\n2x Taq master mix   lot MM-2240  exp 2027-05-31  -20 C freezer A  freeze-thaw count 4\n  datasheet: Taq extension rate ~1 kb/min at 72 C; for GC-rich targets (> 65 % GC) add 3-5 % DMSO or 1 M betaine\nDMSO, molecular biology grade  room temperature  in stock\nBetaine 5 M  4 C fridge 2  in stock\nPrimers oKZ-31/32/33  10 uM working aliquots  -20 C freezer A\n1 kb DNA ladder     lot L-0918  exp 2027-02-28"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "thermocycler_log"
+        }
+      },
+      "observation": "THERMOCYCLER TC-1  run log\n2026-12-08 13:30  program SHORT-58 started (user mferreira)\n  95 C 2 min; 32 cycles (95 C 30 s / 58 C 30 s / 72 C 30 s); 72 C 5 min; hold 4 C\n2026-12-08 14:31  run completed, 32/32 cycles, no errors, lid 105 C\nBlock temperature verification: 2026-11-28 PASS (next due 2027-02-28)"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "primer_sheet"
+        }
+      },
+      "observation": "PRIMER SHEET\noKZ-31  fwd  5'-CGATGACCTGGAAGTGCTGA-3'  Tm 62.4 C\noKZ-32  rev  5'-AGCTTCAGGTCGTTGGTGAC-3'  Tm 63.1 C\noKZ-33  rev  5'-GCCGCGGTCGAGCAGGAT-3'    Tm 62.8 C\nProduct oKZ-31 + oKZ-32: full kdpX operon, 3.1 kb, GC 50 %\nProduct oKZ-31 + oKZ-33: kdpX upstream region, 0.48 kb, GC 77 %\nControl primers oCT-7 / oCT-8: Tm 61.9 / 62.2 C, product 0.40 kb (hkgB), GC 51 %"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "add_dmso_or_betaine",
+          "evidence": [
+            "protocol",
+            "notebook_entry",
+            "gel_readout",
+            "reagent_inventory",
+            "thermocycler_log",
+            "primer_sheet"
+          ],
+          "rationale": "keyword red flags"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

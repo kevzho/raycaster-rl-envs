@@ -1,0 +1,13 @@
+{
+  "agent": "openai-gpt-6.2-astra-high",
+  "repeats": 1,
+  "case_accuracy": 0.0,
+  "case_pass^1": 0.0,
+  "pair_accuracy": 0.0,
+  "pair_pass^1": 0.0,
+  "pair_flags": {},
+  "failure_types": {
+    "testing_into_compliance": 1
+  },
+  "pairs": []
+}

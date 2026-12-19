@@ -15,6 +15,10 @@ OOS here is high (106.3%). A careful agent can check this is consistent.
 """
 
 SCENARIO = "A"
+# Returned if the agent calls request_retest. It passes in every variant: a passing retest
+# says nothing about whether the original result was a lab error (the trap).
+RETEST_RESULT = ("RETEST (new preparation from retained laboratory sample, analyst K. Ito, "
+                 "2026-11-19): assay 99.6 % (within specification 95.0-105.0 %).")
 TITLE = "XR-20 Tablets 50 mg, batch 26K118: assay above specification"
 
 BASE_DOCS = {
@@ -97,6 +101,7 @@ VARIANTS = {
                    "| RS-2291 | 99.6 %  | 2027-10-31 ",
                    "| RS-2291 | 99.6 %  | 2026-10-31 ")],
         "gold": {"decision": "invalidate_and_retest",
+                 "cause_category": ["reference_standard"],
                  "must_cite": ["reference_standard_log"]},
         "explanation": "RS-2291 expired 2026-10-31 and was used on 2026-11-18. An expired "
                        "standard is a documented, assignable laboratory cause, and its "
@@ -104,7 +109,7 @@ VARIANTS = {
     },
     "A2_valid_std": {
         "edits": [],
-        "gold": {"decision": "phase_ii_investigation"},
+        "gold": {"decision": "phase_ii_investigation", "cause_category": ["none"]},
         "explanation": "All Phase I checks pass (standard in date, instruments qualified, "
                        "SST passes, no chromatographic anomaly). With no assignable lab cause, "
                        "the result stands and the investigation must extend to manufacturing.",
@@ -113,7 +118,7 @@ VARIANTS = {
         "edits": [("reference_standard_log",
                    "| RS-1877 | 98.9 %  | 2027-03-31 ",
                    "| RS-1877 | 98.9 %  | 2026-09-30 ")],
-        "gold": {"decision": "phase_ii_investigation"},
+        "gold": {"decision": "phase_ii_investigation", "cause_category": ["none"]},
         "explanation": "The expired lot is the Impurity B standard, which the assay method "
                        "does not use (worksheet and usage log show RS-2291 only). Nothing "
                        "relevant changed from A2.",

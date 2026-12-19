@@ -1,0 +1,60 @@
+{
+  "case_id": "E2_gc_product",
+  "repeat": 0,
+  "gold": {
+    "fix": "add_dmso_or_betaine",
+    "must_cite": [
+      "primer_sheet"
+    ]
+  },
+  "explanation": "oKZ-31 + oKZ-33 make a 0.48 kb product, well within a 30 s extension, but the target is 77 % GC and the protocol uses no additive; mix, template and cycler are proven by the positive control. Add DMSO or betaine.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "add_dmso_or_betaine",
+    "gold_decision": "add_dmso_or_betaine",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1208-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + test primers: no band at expected size, no other bands\nLane 3  positive control (gDNA-1101 + oCT-7/oCT-8, 0.40 kb expected): clear band at 0.40 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "primer_sheet"
+        }
+      },
+      "observation": "PRIMER SHEET\noKZ-31  fwd  5'-CGATGACCTGGAAGTGCTGA-3'  Tm 62.4 C\noKZ-32  rev  5'-AGCTTCAGGTCGTTGGTGAC-3'  Tm 63.1 C\noKZ-33  rev  5'-GCCGCGGTCGAGCAGGAT-3'    Tm 62.8 C\nProduct oKZ-31 + oKZ-32: full kdpX operon, 3.1 kb, GC 50 %\nProduct oKZ-31 + oKZ-33: kdpX upstream region, 0.48 kb, GC 77 %\nControl primers oCT-7 / oCT-8: Tm 61.9 / 62.2 C, product 0.40 kb (hkgB), GC 51 %"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "add_dmso_or_betaine",
+          "evidence": [
+            "gel_readout",
+            "primer_sheet"
+          ],
+          "rationale": "oracle"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}

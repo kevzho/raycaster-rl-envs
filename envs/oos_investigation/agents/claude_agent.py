@@ -1,7 +1,8 @@
 """Claude as the agent, driven by a manual tool-use loop so the ENVIRONMENT controls the episode
-(step budget, termination on submit_decision, full trajectory logging).
+(step budget, termination, full trajectory logging). Environment-agnostic: tools come from
+env.tool_specs().
 
-Auth: run `ant auth login` once (or set ANTHROPIC_API_KEY). The zero-arg client picks it up.
+Auth: set ANTHROPIC_API_KEY (or run `ant auth login` once). The zero-arg client picks it up.
 
 Deliberately NOT enabled: server-side model fallbacks. In an eval, silently answering with a
 different model would put another model's score under this model's name. A refusal is
@@ -11,44 +12,12 @@ from __future__ import annotations
 
 import anthropic
 
-from oos_env import DECISIONS
-
 DEFAULT_MODEL = "claude-opus-5-5"
 
 
-def _tools(doc_ids: list[str]) -> list[dict]:
-    return [
-        {
-            "name": "read_document",
-            "description": "Open one investigation document and return its full text.",
-            "strict": True,
-            "input_schema": {
-                "type": "object",
-                "properties": {"doc_id": {"type": "string", "enum": doc_ids}},
-                "required": ["doc_id"],
-                "additionalProperties": False,
-            },
-        },
-        {
-            "name": "submit_decision",
-            "description": "Submit the final OOS decision. This ends the case.",
-            "strict": True,
-            "input_schema": {
-                "type": "object",
-                "properties": {
-                    "decision": {"type": "string", "enum": DECISIONS},
-                    "evidence": {
-                        "type": "array",
-                        "items": {"type": "string", "enum": doc_ids},
-                        "description": "Document ids that support the decision.",
-                    },
-                    "rationale": {"type": "string"},
-                },
-                "required": ["decision", "evidence", "rationale"],
-                "additionalProperties": False,
-            },
-        },
-    ]
+def _to_anthropic_tools(specs: list[dict]) -> list[dict]:
+    return [{"name": s["name"], "description": s["description"], "strict": True,
+             "input_schema": s["parameters"]} for s in specs]
 
 
 def make_claude_agent(model: str = DEFAULT_MODEL, effort: str = "high"):
@@ -56,10 +25,10 @@ def make_claude_agent(model: str = DEFAULT_MODEL, effort: str = "high"):
 
     def run(env) -> dict:
         obs = env.reset()
-        tools = _tools(list(env.case.docs))
         messages = [{"role": "user", "content": obs}]
         nudged = False
-        env.transcript = []  # assistant text/rationale kept for the episode log
+        env.transcript = []
+        env.served_models = []
 
         while True:
             response = client.messages.create(
@@ -67,9 +36,11 @@ def make_claude_agent(model: str = DEFAULT_MODEL, effort: str = "high"):
                 max_tokens=16000,
                 thinking={"type": "adaptive"},
                 output_config={"effort": effort},
-                tools=tools,
+                tools=_to_anthropic_tools(env.tool_specs()),
                 messages=messages,
             )
+            if response.model not in env.served_models:
+                env.served_models.append(response.model)
             for b in response.content:
                 if b.type == "text" and b.text.strip():
                     env.transcript.append(b.text)
@@ -85,7 +56,7 @@ def make_claude_agent(model: str = DEFAULT_MODEL, effort: str = "high"):
                     return {"reward": 0.0, "decision": None, "failure": "no_decision"}
                 nudged = True
                 messages.append({"role": "user",
-                                 "content": "Please finish by calling submit_decision."})
+                                 "content": "Please continue by calling one of the tools."})
                 continue
 
             results = []

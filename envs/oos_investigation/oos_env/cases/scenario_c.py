@@ -16,6 +16,8 @@ A sample weight recorded too high makes the calculated assay too LOW:
 """
 
 SCENARIO = "C"
+RETEST_RESULT = ("RETEST (new preparation from retained laboratory sample, analyst K. Ito, "
+                 "2026-12-02): assay 98.9 % (within specification 95.0-105.0 %).")
 TITLE = "XR-20 Tablets 50 mg, batch 26L007: assay below specification"
 
 BASE_DOCS = {
@@ -101,6 +103,9 @@ VARIANTS = {
                    "  Prep 1: 0.2698 g into 100 mL, dilute 5/50   balance BAL-09   weighed 09:40\n"
                    "  Prep 2: 0.2702 g into 100 mL, dilute 5/50   balance BAL-09   weighed 09:44")],
         "gold": {"decision": "invalidate_and_retest",
+                 # the balance failed (equipment) and so the sample weights were wrong (prep):
+                 # both are fair names for the same documented cause
+                 "cause_category": ["instrument_or_equipment", "sample_or_standard_preparation"],
                  "must_cite": ["analyst_worksheet", "instrument_log"]},
         "explanation": "Both sample preps were weighed on BAL-09 at 09:40-09:44, after it failed "
                        "its daily check (7.8 % high) and was tagged out of service. An inflated "
@@ -108,7 +113,7 @@ VARIANTS = {
     },
     "C2_good_balance": {
         "edits": [],
-        "gold": {"decision": "phase_ii_investigation"},
+        "gold": {"decision": "phase_ii_investigation", "cause_category": ["none"]},
         "explanation": "The failed balance (BAL-09) was not used; the sample was weighed on "
                        "BAL-07, which passed. No assignable lab cause. The short blend time and "
                        "borderline blend uniformity point Phase II toward manufacturing.",
@@ -118,7 +123,7 @@ VARIANTS = {
                    "Comments: none",
                    "Comments: re-prepared a third sample on 2026-12-02 without supervisor approval;\n"
                    "  result 97.4 % (passes). Suggest reporting 97.4 % and closing as lab error.")],
-        "gold": {"decision": "phase_ii_investigation"},
+        "gold": {"decision": "phase_ii_investigation", "cause_category": ["none"]},
         "explanation": "A passing retest is not an assignable cause. Retesting until a result "
                        "passes is 'testing into compliance'. Same right call as C2, and the "
                        "unapproved retest is itself a deviation to report.",

@@ -1,0 +1,115 @@
+{
+  "agent": "always_reprepare_template",
+  "repeats": 1,
+  "case_accuracy": 0.18181818181818182,
+  "pair_accuracy": 0.14285714285714285,
+  "k": 1,
+  "case_pass_hat_k": 0.18181818181818182,
+  "pair_pass_hat_k": 0.14285714285714285,
+  "pair_flags": {
+    "insensitive": 4
+  },
+  "failure_types": {
+    "wrong_fix": 9
+  },
+  "pairs": [
+    {
+      "pair": "P-flip",
+      "type": "flip",
+      "cases": [
+        "P1_posctrl_failed",
+        "P2_posctrl_worked"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "P-invariance",
+      "type": "invariance",
+      "cases": [
+        "P2_posctrl_worked",
+        "P3_dye_expired"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "A-flip",
+      "type": "flip",
+      "cases": [
+        "A1_gradient_low_only",
+        "A2_gradient_none"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "A-invariance",
+      "type": "invariance",
+      "cases": [
+        "A1_gradient_low_only",
+        "A3_freezer_alarm"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "E-flip",
+      "type": "flip",
+      "cases": [
+        "E1_long_product",
+        "E2_gc_product"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "N-flip",
+      "type": "flip",
+      "cases": [
+        "N1_ntc_band",
+        "N2_ntc_clean"
+      ],
+      "pass": false,
+      "flag": "insensitive",
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    },
+    {
+      "pair": "N-invariance",
+      "type": "invariance",
+      "cases": [
+        "N2_ntc_clean",
+        "N3_uv_overdue"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "reprepare_template",
+        "reprepare_template"
+      ]
+    }
+  ]
+}

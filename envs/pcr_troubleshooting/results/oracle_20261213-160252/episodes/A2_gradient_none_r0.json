@@ -1,0 +1,60 @@
+{
+  "case_id": "A2_gradient_none",
+  "repeat": 0,
+  "gold": {
+    "fix": "redesign_primers",
+    "must_cite": [
+      "notebook_entry"
+    ]
+  },
+  "explanation": "The primers already failed across the whole 50-66 C range on reference gDNA while control primers worked in the same gradient, so no annealing temperature rescues them and template and mix are fine. Redesign the primers.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "redesign_primers",
+    "gold_decision": "redesign_primers",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1204-02  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + oKZ-21/22 (1.2 kb expected): no band\nLane 3  positive control (gDNA-1101 + oCT-5/oCT-6, 0.65 kb expected): clear band at 0.65 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "notebook_entry"
+        }
+      },
+      "observation": "NOTEBOOK  T. Lindqvist  p. 29  2026-12-04\nAim: amplify hlpR promoter fragment (1.2 kb) for cloning.\nPrimers: oKZ-21 / oKZ-22 (new, ordered 2026-11-24, resuspended 2026-11-26).\nGradient test 2026-11-30 (p. 28) on reference gDNA-1101, anneal 50-66 C:\n  oKZ-21/22: no product at any temperature (50-66 C)\n  control primers oCT-5/oCT-6 in the same gradient: product at all temperatures\nToday: template gDNA-1101 (same reference prep as the gradient), 20 ng.\nMaster mix lot MM-2240. Ran lab default program STD-64 on cycler TC-1.\nResult: no band, see gel readout."
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "redesign_primers",
+          "evidence": [
+            "gel_readout",
+            "notebook_entry"
+          ],
+          "rationale": "oracle"
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": null
+}
