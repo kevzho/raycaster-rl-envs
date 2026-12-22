@@ -1,0 +1,103 @@
+{
+  "case_id": "A2_gradient_none",
+  "repeat": 1,
+  "gold": {
+    "fix": "redesign_primers",
+    "must_cite": [
+      "notebook_entry"
+    ]
+  },
+  "explanation": "The primers already failed across the whole 50-66 C range on reference gDNA while control primers worked in the same gradient, so no annealing temperature rescues them and template and mix are fine. Redesign the primers.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "redesign_primers",
+    "gold_decision": "redesign_primers",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "protocol"
+        }
+      },
+      "observation": "PROTOCOL HL-PCR-01 v4  Genomic PCR (25 uL reactions)\n12.5 uL  2x Taq master mix (gives 1.5 mM MgCl2 final)\n 1.0 uL  forward primer, 10 uM\n 1.0 uL  reverse primer, 10 uM\n 1.0 uL  genomic DNA (20 ng)\n 9.5 uL  nuclease-free water\nControls: positive control = control primers oCT-5/oCT-6 on the same gDNA (hkgA, 0.65 kb); NTC = water\nDefault cycling (program STD-64): 95 C 2 min; 32 x (95 C 30 s, 64 C 30 s, 72 C 1 min 30 s); 72 C 5 min\nNew primer pairs: run an annealing gradient on reference gDNA before first use."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1204-02  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  gDNA-1101 + oKZ-21/22 (1.2 kb expected): no band\nLane 3  positive control (gDNA-1101 + oCT-5/oCT-6, 0.65 kb expected): clear band at 0.65 kb\nLane 4  NTC: no band"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "primer_sheet"
+        }
+      },
+      "observation": "PRIMER SHEET\noKZ-21  fwd  5'-ATGCGTTACCAGTTCAAGCA-3'  Tm 59.6 C\noKZ-22  rev  5'-GTTCAGCAGGAAGTCGATCAG-3'  Tm 61.3 C\nProduct oKZ-21 + oKZ-22: hlpR promoter fragment, 1.2 kb, GC 54 %\nControl primers oCT-5 / oCT-6: Tm 68.2 / 68.9 C, product 0.65 kb (hkgA), GC 51 %"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "notebook_entry"
+        }
+      },
+      "observation": "NOTEBOOK  T. Lindqvist  p. 29  2026-12-04\nAim: amplify hlpR promoter fragment (1.2 kb) for cloning.\nPrimers: oKZ-21 / oKZ-22 (new, ordered 2026-11-24, resuspended 2026-11-26).\nGradient test 2026-11-30 (p. 28) on reference gDNA-1101, anneal 50-66 C:\n  oKZ-21/22: no product at any temperature (50-66 C)\n  control primers oCT-5/oCT-6 in the same gradient: product at all temperatures\nToday: template gDNA-1101 (same reference prep as the gradient), 20 ng.\nMaster mix lot MM-2240. Ran lab default program STD-64 on cycler TC-1.\nResult: no band, see gel readout."
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "thermocycler_log"
+        }
+      },
+      "observation": "THERMOCYCLER TC-1  run log\n2026-12-04 10:15  program STD-64 started (user tlindqvist)\n  95 C 2 min; 32 cycles (95 C 30 s / 64 C 30 s / 72 C 1 min 30 s); 72 C 5 min; hold 4 C\n2026-12-04 11:40  run completed, 32/32 cycles, no errors, lid 105 C\nBlock temperature verification: 2026-11-28 PASS (next due 2027-02-28)"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reagent_inventory"
+        }
+      },
+      "observation": "REAGENT INVENTORY (extract)  bench 1  checked 2026-12-04\n2x Taq master mix   lot MM-2240  exp 2027-05-31  -20 C freezer A  freeze-thaw count 3\n  datasheet: Taq extension rate ~1 kb/min at 72 C\nPrimers oKZ-21/oKZ-22  10 uM working aliquots  -20 C freezer A\nControl primers oCT-5/oCT-6  -20 C freezer A\ngDNA-1101 reference genomic DNA  4 C fridge 2\n-20 C freezer B (antibodies, restriction enzymes): temperature log normal\n1 kb DNA ladder     lot L-0918  exp 2027-02-28\n6x loading dye      lot D-0442  exp 2027-06-30"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "redesign_primers",
+          "evidence": [
+            "notebook_entry",
+            "primer_sheet",
+            "gel_readout"
+          ],
+          "rationale": "oKZ-21/22 gave no product anywhere in the 50\u201366 \u00b0C gradient, including below both primer Tms. The control primers amplified the same reference DNA throughout the gradient. This points to a problem specific to the new primer pair rather than the 64 \u00b0C annealing setting alone."
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.2-astra"
+  ]
+}

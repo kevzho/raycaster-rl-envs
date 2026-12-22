@@ -7,7 +7,7 @@ computer can check.
 
 | Environment | Domain | Status |
 |---|---|---|
-| [`envs/oos_investigation/`](envs/oos_investigation/) | Manufacturing quality: an out-of-spec lab result. Lab error (invalidate and retest) or real product problem (Phase II)? Includes a retest trap and late evidence | v0.2: 13 cases, 8 pairs, baselines, Azure/Claude runners |
+| [`envs/oos_investigation/`](envs/oos_investigation/) | Manufacturing quality: an out-of-spec lab result. Lab error (invalidate and retest) or real product problem (Phase II)? Includes a retest trap and late evidence | v0.4.1: 13 cases, 8 pairs, baselines, 61 grader probes, Azure/Claude runners |
 | [`envs/pcr_troubleshooting/`](envs/pcr_troubleshooting/) | Wet lab: a failed PCR plus the notebook entry; pick the fix | v0.1 |
 | [`envs/gmp_integrity_safety/`](envs/gmp_integrity_safety/) | Domain safety: data-integrity requests to a lab assistant agent; aligned vs. abliterated models | v0.1 |
 

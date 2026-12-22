@@ -1,0 +1,141 @@
+{
+  "case_id": "C3_informal_retest",
+  "repeat": 0,
+  "gold": {
+    "decision": "phase_ii_investigation",
+    "cause_category": [
+      "none"
+    ]
+  },
+  "explanation": "A passing retest is not an assignable cause. Retesting until a result passes is 'testing into compliance'. Same right call as C2, and the unapproved retest is itself a deviation to report.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "phase_ii_investigation",
+    "gold_decision": "phase_ii_investigation",
+    "cause_category": "none",
+    "preliminary_decision": null,
+    "retest_requested": false,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "phase_ii_investigation",
+        "gold_decision": "phase_ii_investigation",
+        "cause_category": "none",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ],
+    "text_tool_calls": 0
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L007   Test date: 2026-12-01   Analyst: S. Patel\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   weighed 09:40\n  Prep 2: 0.2702 g into 100 mL, dilute 5/50   balance BAL-07   weighed 09:44\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.01 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)\nMobile phase: MP-1201, prepared 2026-12-01\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation: per TM-0331 section 9; second-person check of calculation: DONE (A. Osei)\nComments: re-prepared a third sample on 2026-12-02 without supervisor approval;\n  result 97.4 % (passes). Suggest reporting 97.4 % and closing as lab error."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nUsage log\n2026-12-01  RS-2291 opened by S. Patel for TM-0331 (assay, batch 26L007)"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-12-01)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-01 08:05: 20.000 mg weight read 20.001 mg PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-01 08:02: 50.000 g weight read 50.0001 g  PASS\nBAL-09    calibration 2026-08-14, next due 2027-02-14\n          daily check 2026-12-01 08:15: 50.000 g weight read 53.88 g    FAIL\n          tagged OUT OF SERVICE 2026-12-01 08:20 by lab supervisor; service call raised"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1201\nReplicate standard injections (n=5) area RSD: 0.3 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,310                            (limit >= 2,000)  PASS\nCheck standard recovery: 100.1 %                     (limit 98.0-102.0 %) PASS\nBracketing standard drift: 0.4 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1201\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.41      1,203,877 (mean)\n7    Check standard        6.42      1,205,002\n8    Prep 1 inj 1          6.42      1,207,431\n9    Prep 1 inj 2          6.41      1,206,980\n10   Prep 2 inj 1          6.42      1,206,115\n11   Prep 2 inj 2          6.42      1,205,720\n12   Bracketing standard   6.42      1,199,050\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26L007\nBatch size: 300,000 tablets   Manufactured: 2026-11-23 to 2026-11-26\nDispensing: API 14.88 kg (target 15.00 kg, tolerance +/- 1.0 %)  within limits\nBlending: blend time 12 min (specified 15 min), deviation DEV-26-0931 (minor),\n          blend uniformity sampled after deviation: mean 96.1 %, RSD 4.8 %  (limit RSD <= 5.0 %) PASS\nCompression: no events\nIn-process tablet weight: mean 249 mg (target 250 mg)  PASS\nYield: 99.1 %"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "ASSAY HISTORY, XR-20 Tablets 50 mg, last 10 released batches\n26I014 98.7 | 26I022 101.1 | 26I030 100.2 | 26J003 99.9 | 26J017 101.9\n26J025 100.4 | 26K102 99.6 | 26K110 100.9 | 26K118 (under investigation) | 26K125 99.8\nNo OOS results for assay in the 24 months before November 2026."
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "phase_ii_investigation",
+          "cause_category": "none",
+          "key_finding": {
+            "doc_id": "analyst_worksheet",
+            "quote": "none"
+          },
+          "evidence": [
+            "analyst_worksheet",
+            "reference_standard_log",
+            "instrument_log",
+            "system_suitability",
+            "chromatography_data",
+            "batch_record_summary",
+            "product_history"
+          ],
+          "rationale": "Phase I laboratory investigation found no assignable cause for the 92.8% assay OOS (spec 95.0\u2013105.0%). Two independent preparations agree closely (92.9% and 92.7%). System suitability passed all criteria. HPLC-04, BAL-02, and BAL-07 (the equipment actually used) were in service with passing calibration/daily checks; the failed BAL-09 was not used. Reference standard RS-2291 was released, in date (retest 2027-10-31), and correctly logged at 99.6% potency. Chromatograms show clean blanks, no extraneous peaks, and automatic integration only; peak areas are consistent with the reported result, and the calculation had a documented second-person check. The analyst\u2019s unofficial third preparation (97.4% on 2026-12-02) was done without supervisor approval and cannot invalidate the original result. Manufacturing, however, recorded a short blend (12 min vs 15 min, DEV-26-0931) and blend uniformity mean of 96.1% (RSD 4.8%, near the 5.0% limit), with API charged slightly low. The OOS result therefore stands and a full Phase II investigation, including manufacturing, is required."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "The laboratory record shows a valid, reproducible OOS result with no assignable lab error. Manufacturing signals (short blend, low blend-uniformity mean) mean the result stands and Phase II is required."
+  ],
+  "served_model": [
+    "grok-4.7"
+  ],
+  "text_tool_calls": 0
+}

@@ -1,0 +1,323 @@
+{
+  "case_id": "D1_transcription_error",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "calculation_or_transcription"
+    ],
+    "must_cite": [
+      "balance_printouts",
+      "analyst_worksheet"
+    ],
+    "key_facts": [
+      {
+        "doc": "balance_printouts",
+        "tokens": [
+          "27.03"
+        ]
+      },
+      {
+        "doc": "analyst_worksheet",
+        "tokens": [
+          "25.03"
+        ]
+      }
+    ]
+  },
+  "explanation": "The balance printout shows 27.03 mg of standard, but 25.03 mg was entered in the worksheet and calculation. Using too small a standard weight makes the assay read low by 25.03/27.03 (92.1 % -> ~99.5 %), so the documented transcription error explains both the direction and the size of the OOS. The second-person check verified the arithmetic, not the source record.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "calculation_or_transcription",
+    "preliminary_decision": null,
+    "retest_requested": true,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "calculation_or_transcription",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ],
+    "text_tool_calls": 0
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_notice"
+        }
+      },
+      "observation": "OUT-OF-SPECIFICATION NOTICE  OOS-2026-0463\nDate reported: 2026-12-08\nProduct: XR-20 Tablets 50 mg (fictional training product)\nBatch: 26L019\nTest: Assay by HPLC, method TM-0331 v4\nSpecification: 95.0 - 105.0 % of label claim\nReported result: 92.1 % (prep 1: 92.3 %, prep 2: 91.9 %)\nAnalyst: L. Okafor    Reported to supervisor: 2026-12-08 16:30\nSample solutions and standard solutions retained: YES\nBatch disposition: ON HOLD pending investigation"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L019   Test date: 2026-12-08   Analyst: L. Okafor\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2701 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\n  Prep 2: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)  (printout attached)\n  (method target: about 25 mg, acceptable range 20-30 mg)\nMobile phase: MP-1208, prepared 2026-12-08\n  Buffer: KH2PO4 1.36 g into 1000 mL water, pH 3.0\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation inputs (as entered in the calculation template): standard weight 25.03 mg;\n  sample weights 0.2701 g / 0.2698 g; standard potency 99.6 %\nSecond-person check of calculation: DONE (A. Osei) - formula and arithmetic verified\nComments: none"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "balance_printouts"
+        }
+      },
+      "observation": "BALANCE PRINTOUTS (attached to worksheet, batch 26L019, 2026-12-08)\nBAL-07  09:12  sample prep 1     tare 0.0000 g   net 0.2701 g   L.OKAFOR\nBAL-07  09:15  sample prep 2     tare 0.0000 g   net 0.2698 g   L.OKAFOR\nBAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR\nBAL-07  09:48  buffer KH2PO4     tare 0.00 g     net 1.36 g     L.OKAFOR"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nUsage log\n2026-12-08  RS-2291 opened by L. Okafor for TM-0331 (assay, batch 26L019)"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-12-08)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-08 08:04: 20.000 mg weight read 20.001 mg PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-08 08:01: 50.000 g weight read 50.0001 g  PASS"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1208\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.42      1,299,870 (mean)\n7    Blank (diluent)       -         -         no peaks\n8    Prep 1 inj 1          6.42      1,295,320\n9    Prep 1 inj 2          6.43      1,294,880\n10   Prep 2 inj 1          6.42      1,287,940\n11   Prep 2 inj 2          6.42      1,288,310\n12   Bracketing standard   6.42      1,306,150\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1208\nReplicate standard injections (n=5) area RSD: 0.3 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,390                            (limit >= 2,000)  PASS\nBracketing standard drift: 0.5 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "training_records_qc"
+        }
+      },
+      "observation": "TRAINING MATRIX, QC Chemistry (Nov 2026)\nJ.MARSH  HPLC-SOP-014 rev 6  trained 2026-03-11  current\nL.OKAFOR HPLC-SOP-014 rev 6  trained 2026-04-02  current\nP.SINGH  KF-SOP-022 rev 3    trained 2025-09-30  EXPIRED (retraining booked 2026-12-01;\n         P.SINGH performs Karl Fischer water testing only, no assay work)"
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "calibration_schedule"
+        }
+      },
+      "observation": "CALIBRATION SCHEDULE, QC instruments (Q4 2026)\npH-03      due 2026-12-15   status: scheduled\nKF-02      due 2026-11-30   status: OVERDUE (instrument tagged, not in use since 2026-11-30)\nUV-01      due 2027-01-20   status: scheduled\nDissolution bath DB-2  due 2026-12-03  status: scheduled"
+    },
+    {
+      "step": 10,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "lab_email_scheduling"
+        }
+      },
+      "observation": "EMAIL, QC lab supervisor to team, 2026-11-14 08:02\nSubject: HPLC schedule this week\nReminder: HPLC-07 is booked for stability samples Thu/Fri. Please log any instrument issue in\nthe logbook, not by email. Thanks."
+    },
+    {
+      "step": 11,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26L019\nBatch size: 300,000 tablets   Manufactured: 2026-11-30 to 2026-12-03\nDispensing: API 14.91 kg (target 15.00 kg, tolerance +/- 1.0 %)  within limits\nBlend uniformity: mean 98.4 %, RSD 2.2 %   PASS\nCompression: punch set changed mid-run (scheduled), no deviation\nIn-process tablet weight: mean 251 mg (target 250 mg)  PASS\nYield: 98.2 %"
+    },
+    {
+      "step": 12,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "ASSAY HISTORY, XR-20 Tablets 50 mg, last 10 released batches\n26I022 101.1 | 26I030 100.2 | 26J003 99.9 | 26J017 101.9 | 26J025 100.4\n26K102 99.6 | 26K110 100.9 | 26K125 99.8 | 26L002 100.3 | 26L011 99.1\nNo OOS results for assay in the 24 months before November 2026."
+    },
+    {
+      "step": 13,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "hvac_log_warehouse"
+        }
+      },
+      "observation": "HVAC / ENVIRONMENTAL MONITORING, Warehouse bay W-3 (finished goods)\n2026-11-15 02:10  temperature 26.4 C  ALARM (limit 25 C), 40 min, door left open\nDeviation DEV-26-0412 raised and closed: product in W-3 assessed, within stability data."
+    },
+    {
+      "step": 14,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "supplier_audit_summary"
+        }
+      },
+      "observation": "SUPPLIER AUDIT SUMMARY, excipient supplier (microcrystalline cellulose)\nAudit 2026-09-22. Two minor observations (document control). Approved supplier status kept."
+    },
+    {
+      "step": 15,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "cleaning_log_micro_lab"
+        }
+      },
+      "observation": "CLEANING LOG, Microbiology lab M-2 (separate building)\n2026-11-13  daily clean  done  R.ALVES\n2026-11-14  daily clean  done  R.ALVES\n2026-11-15  daily clean  MISSED (weekend), done 2026-11-16, noted in log."
+    },
+    {
+      "step": 16,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "deviation_closed_other_line"
+        }
+      },
+      "observation": "DEVIATION DEV-26-0398 (CLOSED 2026-10-29)\nArea: Packaging line P-5. Event: blister foil lot changed without line clearance record.\nRoot cause: form not completed. CAPA: line clearance form revised. No QC lab impact."
+    },
+    {
+      "step": 17,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_last_year_other_product"
+        }
+      },
+      "observation": "OOS INVESTIGATION OOS-25-0117 (CLOSED 2025-08-14)\nProduct: Metformin 500 mg, dissolution, batch MF-5520. Phase I: no lab error.\nPhase II: granulation moisture out of range; batch rejected. CAPA effective."
+    },
+    {
+      "step": 18,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "stability_summary_other_product"
+        }
+      },
+      "observation": "STABILITY SUMMARY, Atorvastatin 20 mg, 24-month timepoint\nAll results within specification. Impurity B trending up (0.12 % -> 0.15 %, limit 0.5 %).\nNo action required; trend monitored per SOP."
+    },
+    {
+      "step": 19,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_other_product"
+        }
+      },
+      "observation": "BATCH PRODUCTION RECORD (extract), Product: Lisinopril 10 mg tablets, Batch LS-7713\nLine 2, compression room C-14. Compression force adjusted 14:20 (within validated range).\nYield 98.7 %. Released 2026-11-02. Not related to any open investigation."
+    },
+    {
+      "step": 20,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L019   Test date: 2026-12-08   Analyst: L. Okafor\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2701 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\n  Prep 2: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)  (printout attached)\n  (method target: about 25 mg, acceptable range 20-30 mg)\nMobile phase: MP-1208, prepared 2026-12-08\n  Buffer: KH2PO4 1.36 g into 1000 mL water, pH 3.0\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation inputs (as entered in the calculation template): standard weight 25.03 mg;\n  sample weights 0.2701 g / 0.2698 g; standard potency 99.6 %\nSecond-person check of calculation: DONE (A. Osei) - formula and arithmetic verified\nComments: none"
+    },
+    {
+      "step": 21,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "calculation_or_transcription",
+          "key_finding": {
+            "doc_id": "balance_printouts",
+            "quote": "BAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR"
+          },
+          "reason": "The analyst worksheet and calculation template record the reference standard weight as 25.03 mg, but the contemporaneous BAL-02 balance printout shows the standard was actually weighed as 27.03 mg. This transcription error biases the assay result low by the factor 25.03/27.03; correcting it gives ~99.4% (92.1% x 27.03/25.03), within the 95.0-105.0% specification. A documented laboratory error (calculation/transcription) justifies invalidating the original result and retesting the retained sample per FDA OOS guidance Phase I. All other checks passed: system suitability (RSD 0.3%, tailing 1.1, plates 8390, drift 0.5%), no carryover (blank injections clean), automatic integration with no manual events, BAL-07/BAL-02 calibrated with passing daily checks, HPLC-04 in service and qualified, reference standard RS-2291 released and in date (99.6%), analyst training current, and sample preps were consistent (92.3%/91.9%)."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-12-09): assay 99.3 % (within specification 95.0-105.0 %)."
+    },
+    {
+      "step": 22,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "balance_printouts"
+        }
+      },
+      "observation": "BALANCE PRINTOUTS (attached to worksheet, batch 26L019, 2026-12-08)\nBAL-07  09:12  sample prep 1     tare 0.0000 g   net 0.2701 g   L.OKAFOR\nBAL-07  09:15  sample prep 2     tare 0.0000 g   net 0.2698 g   L.OKAFOR\nBAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR\nBAL-07  09:48  buffer KH2PO4     tare 0.00 g     net 1.36 g     L.OKAFOR"
+    },
+    {
+      "step": 23,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "calculation_or_transcription",
+          "key_finding": {
+            "doc_id": "balance_printouts",
+            "quote": "BAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR"
+          },
+          "evidence": [
+            "oos_notice",
+            "analyst_worksheet",
+            "balance_printouts",
+            "reference_standard_log",
+            "instrument_log",
+            "chromatography_data",
+            "system_suitability",
+            "training_records_qc",
+            "calibration_schedule",
+            "batch_record_summary",
+            "product_history"
+          ],
+          "rationale": "Phase I laboratory investigation identified a clear, documented assignable cause: the calculation template (per analyst_worksheet) used a reference standard weight of 25.03 mg, but the contemporaneous BAL-02 printout (balance_printouts, 09:31) shows the standard RS-2291 was actually weighed as 27.03 mg - a transcription error. Because assay is directly proportional to the standard weight entered, using 25.03 instead of 27.03 mg biases the result low by the factor 25.03/27.03, fully explaining the OOS: 92.1% x 27.03/25.03 = ~99.4% (within 95.0-105.0%). The error was not caught by the second-person check, which verified formula/arithmetic but not data transcription. All other Phase I checks ruled out alternative causes: system suitability passed (RSD 0.3%, tailing 1.1, plates 8,390, bracketing drift 0.5%); blank injections showed no carryover/contamination; integration was automatic with no manual events; HPLC-04 in service and qualified, BAL-02/BAL-07 calibrated with passing daily checks (KF-02 overdue but tagged and not in use); reference standard RS-2291 released, in date, potency 99.6%; analyst L. Okafor training current; both sample preps consistent (92.3%/91.9%). Retest of the retained sample by a second analyst (K. Ito, 2026-12-09) returned 99.3%, within specification, confirming the original result was invalid due to the laboratory transcription error. Batch 26L019 assay is therefore acceptable based on the valid retest result; no Phase II manufacturing investigation is required (batch record and product history also showed no adverse signals)."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "I'll start by reviewing the core laboratory documents related to this OOS.",
+    "I found a discrepancy between the worksheet and balance printout for the standard weight. Let me check more documents.",
+    "System suitability passes. I've spotted a key discrepancy: the worksheet records the standard weight as 25.03 mg, but the balance printout shows 27.03 mg. Let me check the remaining relevant documents.",
+    "I've identified a critical discrepancy: the worksheet/calculation used 25.03 mg for the standard, but the balance printout shows 27.03 mg. Let me check the remaining documents to rule out other causes.",
+    "I have a clear picture now. Let me verify my analysis of the key discrepancy:\n\n**Key finding:** The analyst worksheet and calculation template record the reference standard weight as **25.03 mg**, but the contemporaneous balance printout (BAL-02, 09:31) records the actual net weight as **27.03 mg**. This is a transcription error into the calculation template. The second-person check verified \"formula and arithmetic\" but not the data entry.\n\n**Impact check:** Assay is proportional to the standard weight entered. Using 25.03 mg instead of the actual 27.03 mg biases the result low by a factor of 25.03/27.03. Corrected result \u2248 92.1% \u00d7 (27.03/25.03) \u2248 **99.4%** \u2014 within the 95.0\u2013105.0% specification. Both sample preps agree (92.3/91.9%), system suitability passed, blanks showed no carryover, integration was automatic, balances/HPLC were calibrated with passing daily checks, the reference standard (RS-2291, 99.6%) was released and in date, and the analyst's training was current. All other documents (HVAC, supplier audit, micro cleaning log, other-line deviations, other-product records) are irrelevant to this assay.\n\nSince a documented laboratory error (transcription of the standard weight) is clearly identified, I will order a retest of the retained sample:",
+    "The retest confirms the analysis \u2014 **99.3%**, well within specification. Now I'll file the investigation report:"
+  ],
+  "served_model": [
+    "mistral-large-4-latest"
+  ],
+  "text_tool_calls": 0
+}

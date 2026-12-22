@@ -1,4 +1,4 @@
-# OOS investigation environment (v0.2)
+# OOS investigation environment (v0.4.1)
 
 The agent is a pharmaceutical QC lead. A lab result is out of specification (OOS). Following FDA
 guidance on OOS investigations, it opens records and files a structured report. Either a lab
@@ -21,6 +21,7 @@ is found, so the result stands and a **Phase II** investigation of manufacturing
 ## Run
 ```bash
 python3 validate_cases.py            # each pair differs in exactly one fact
+python3 tests/grader_probes.py       # grader red team: 61 scripted solutions with known scores
 python3 run_eval.py --agent oracle   # sanity check: must be 100 %
 python3 run_eval.py --agent keyword  # pattern-matcher baseline
 
@@ -37,7 +38,7 @@ Episodes record `served_model` (the model id the server reports). Report that, n
 |---|---|---|
 | oracle | 100 % | 100 % |
 | always_escalate | 62 % | 38 % |
-| keyword matcher | 54 % | 25 % (3 insensitive, 2 unstable) |
+| keyword matcher | 46 % | 25 % (3 insensitive, 2 unstable) |
 | always_retest | 0 % | 0 % |
 | retest_first | 0 % | 0 % (testing into compliance) |
 
@@ -55,4 +56,6 @@ agents/           baselines.py (scripted), openai_agent.py (Azure / OpenAI-compa
                   claude_agent.py (Anthropic)
 run_eval.py       run an agent on every case, save episodes + summary (means and pass^k)
 validate_cases.py check that every pair is a clean one-fact manipulation
+tests/            grader_probes.py: wrong-but-plausible (must score 0) and right-but-unusual
+                  (must score 1) solutions for every case; re-run after any change
 ```

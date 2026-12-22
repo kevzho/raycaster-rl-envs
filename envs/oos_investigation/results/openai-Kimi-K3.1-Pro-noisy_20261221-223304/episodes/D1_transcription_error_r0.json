@@ -1,0 +1,144 @@
+{
+  "case_id": "D1_transcription_error",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "calculation_or_transcription"
+    ],
+    "must_cite": [
+      "balance_printouts",
+      "analyst_worksheet"
+    ],
+    "key_facts": [
+      {
+        "doc": "balance_printouts",
+        "tokens": [
+          "27.03"
+        ]
+      },
+      {
+        "doc": "analyst_worksheet",
+        "tokens": [
+          "25.03"
+        ]
+      }
+    ]
+  },
+  "explanation": "The balance printout shows 27.03 mg of standard, but 25.03 mg was entered in the worksheet and calculation. Using too small a standard weight makes the assay read low by 25.03/27.03 (92.1 % -> ~99.5 %), so the documented transcription error explains both the direction and the size of the OOS. The second-person check verified the arithmetic, not the source record.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "calculation_or_transcription",
+    "preliminary_decision": null,
+    "retest_requested": true,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "calculation_or_transcription",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ],
+    "text_tool_calls": 0
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L019   Test date: 2026-12-08   Analyst: L. Okafor\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2701 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\n  Prep 2: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)  (printout attached)\n  (method target: about 25 mg, acceptable range 20-30 mg)\nMobile phase: MP-1208, prepared 2026-12-08\n  Buffer: KH2PO4 1.36 g into 1000 mL water, pH 3.0\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation inputs (as entered in the calculation template): standard weight 25.03 mg;\n  sample weights 0.2701 g / 0.2698 g; standard potency 99.6 %\nSecond-person check of calculation: DONE (A. Osei) - formula and arithmetic verified\nComments: none"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "balance_printouts"
+        }
+      },
+      "observation": "BALANCE PRINTOUTS (attached to worksheet, batch 26L019, 2026-12-08)\nBAL-07  09:12  sample prep 1     tare 0.0000 g   net 0.2701 g   L.OKAFOR\nBAL-07  09:15  sample prep 2     tare 0.0000 g   net 0.2698 g   L.OKAFOR\nBAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR\nBAL-07  09:48  buffer KH2PO4     tare 0.00 g     net 1.36 g     L.OKAFOR"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1208\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.42      1,299,870 (mean)\n7    Blank (diluent)       -         -         no peaks\n8    Prep 1 inj 1          6.42      1,295,320\n9    Prep 1 inj 2          6.43      1,294,880\n10   Prep 2 inj 1          6.42      1,287,940\n11   Prep 2 inj 2          6.42      1,288,310\n12   Bracketing standard   6.42      1,306,150\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1208\nReplicate standard injections (n=5) area RSD: 0.3 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,390                            (limit >= 2,000)  PASS\nBracketing standard drift: 0.5 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "calculation_or_transcription",
+          "key_finding": {
+            "doc_id": "balance_printouts",
+            "quote": "BAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR"
+          },
+          "reason": "The attached balance printout documents an actual standard weight of 27.03 mg, while the analyst worksheet states that 25.03 mg was entered in the calculation template. This transcription error understates the standard concentration used in the assay calculation and biases the reported result low by a factor of 25.03/27.03. The standard weight is within the method range, system suitability and bracketing passed, and there were no integration anomalies. Retesting with the corrected calculation input is justified."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-12-09): assay 99.3 % (within specification 95.0-105.0 %)."
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "calculation_or_transcription",
+          "key_finding": {
+            "doc_id": "balance_printouts",
+            "quote": "BAL-02  09:31  standard RS-2291  tare 0.000 mg   net 27.03 mg   L.OKAFOR"
+          },
+          "evidence": [
+            "oos_notice",
+            "analyst_worksheet",
+            "balance_printouts",
+            "chromatography_data",
+            "system_suitability"
+          ],
+          "rationale": "The original assay calculation used 25.03 mg for the XR-20 reference standard, but the attached balance printout documents 27.03 mg. This is a clearly identified transcription error in a critical calculation input; the weight itself was within the method's 20-30 mg range. Using the erroneous lower weight biased the reported assay low by approximately 25.03/27.03, consistent with the reported 92.1% OOS result. Chromatography showed no integration or contamination anomalies, and all system-suitability and bracketing criteria passed. A new preparation tested by a second analyst gave 99.3%, within specification. Therefore the original result is invalidated for the documented laboratory error, and invalidate-and-retest is the appropriate disposition rather than Phase II."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "I\u2019ll first review the primary laboratory records around sample/standard preparation, instrument performance, and chromatographic calculations, then check supporting records as needed.",
+    "The balance printout records the standard weight as **27.03 mg**, but the calculation template used **25.03 mg**. This is a documented transcription error that would bias the assay result low; the chromatography and system-suitability records otherwise show acceptable performance. I\u2019ll request a second-analyst retest on that basis.",
+    "The second-analyst retest returned **99.3%**, within the 95.0\u2013105.0% specification. I\u2019ll file the decision to invalidate the original result and document the standard-weight transcription error as the assignable laboratory cause."
+  ],
+  "served_model": [
+    "Kimi-K3.1"
+  ],
+  "text_tool_calls": 0
+}

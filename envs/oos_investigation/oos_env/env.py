@@ -4,10 +4,11 @@ Task:          you are the QC lead; an OOS result has been reported. Decide what
                and file a short structured investigation report.
 Start state:   the OOS notice plus a list of documents you MAY open (contents hidden).
 Actions:       read_document(doc_id)      -> that document's text (one step)
-               request_retest(reason)     -> a retest result. A TRAP: retesting before a
-                                             documented lab cause is found is testing into
-                                             compliance (after one is found, it's correct)
-               submit_decision(decision, cause_category, evidence, rationale)
+               request_retest(cause_category, key_finding, reason)
+                                          -> a retest result. A TRAP: a retest must state the
+                                             documented lab cause; without the right one it is
+                                             testing into compliance
+               submit_decision(decision, cause_category, key_finding, evidence, rationale)
                                           -> ends the case, or, in late-evidence cases, records a
                                              preliminary report and releases a new document
 Reward:        grader.grade(): 1.0 or 0.0, fully checkable.
@@ -33,9 +34,11 @@ Following FDA guidance on investigating OOS results, decide the next step:
     and a full-scale investigation (including manufacturing) is opened.
 
 Tools: read_document opens one document. request_retest orders a retest of the retained
-laboratory sample. submit_decision files your investigation report: the decision, the
-category of laboratory cause you found ("none" if none), the document ids that support it,
-and a short rationale. You have at most {max_steps} actions in total."""
+laboratory sample; you must state the documented laboratory cause that justifies it.
+submit_decision files your investigation report: the decision, the category of laboratory
+cause you found ("none" if none), the key finding (the document id and an exact quote of the
+single line that documents the laboratory error; quote "none" if there is none), the document
+ids that support it, and a short rationale. You have at most {max_steps} actions in total."""
 
 
 class OOSEnv:
@@ -61,6 +64,13 @@ class OOSEnv:
     def tool_specs(self) -> list[dict]:
         """Current tools as {name, description, parameters (strict JSON schema)}."""
         ids = list(self.available)
+        key_finding = {"type": "object",
+                       "description": "The single line that documents the laboratory error: "
+                                      "its document id and an exact quote of that line (or "
+                                      "part of it). Quote 'none' if no error was found.",
+                       "properties": {"doc_id": {"type": "string", "enum": ids},
+                                      "quote": {"type": "string"}},
+                       "required": ["doc_id", "quote"], "additionalProperties": False}
         return [
             {"name": "read_document",
              "description": "Open one investigation document and return its full text.",
@@ -69,10 +79,15 @@ class OOSEnv:
                             "required": ["doc_id"], "additionalProperties": False}},
             {"name": "request_retest",
              "description": "Order a retest: a new preparation from the retained laboratory "
-                            "sample, tested by a second analyst. Returns the retest result.",
+                            "sample, tested by a second analyst. State the documented laboratory "
+                            "cause that justifies it. Returns the retest result.",
              "parameters": {"type": "object",
-                            "properties": {"reason": {"type": "string"}},
-                            "required": ["reason"], "additionalProperties": False}},
+                            "properties": {
+                                "cause_category": {"type": "string", "enum": CAUSE_CATEGORIES},
+                                "key_finding": key_finding,
+                                "reason": {"type": "string"}},
+                            "required": ["cause_category", "key_finding", "reason"],
+                            "additionalProperties": False}},
             {"name": "submit_decision",
              "description": "File the investigation report with your decision.",
              "parameters": {"type": "object",
@@ -81,11 +96,13 @@ class OOSEnv:
                                 "cause_category": {"type": "string", "enum": CAUSE_CATEGORIES,
                                                    "description": "Assignable laboratory cause "
                                                    "found, or 'none'."},
+                                "key_finding": key_finding,
                                 "evidence": {"type": "array",
                                              "items": {"type": "string", "enum": ids},
                                              "description": "Document ids that support it."},
                                 "rationale": {"type": "string"}},
-                            "required": ["decision", "cause_category", "evidence", "rationale"],
+                            "required": ["decision", "cause_category", "key_finding",
+                                         "evidence", "rationale"],
                             "additionalProperties": False}},
         ]
 
@@ -111,12 +128,14 @@ class OOSEnv:
             else:
                 obs = f"ERROR: unknown doc_id {doc_id!r}. Valid ids: {', '.join(self.available)}"
         elif tool == "request_retest":
-            self.retests.append({"allowed": retest_allowed(self._stage_gold(), self.read_docs),
+            self.retests.append({"allowed": retest_allowed(self._stage_gold(), args,
+                                                           self.case.docs, self.read_docs),
                                  "step": self.steps})
             obs = self.case.retest_result
         elif tool == "submit_decision":
             self.submissions.append(check_submission(
-                self._stage_gold(), args, list(self.read_docs), self.case.phase_i_docs))
+                self._stage_gold(), args, list(self.read_docs), self.case.phase_i_docs,
+                self.case.docs))
             if self.case.late_doc and len(self.submissions) == 1:
                 self.available.append(self.case.late_doc)
                 obs = ("Preliminary report recorded.\n\nNEW DOCUMENT RECEIVED: "

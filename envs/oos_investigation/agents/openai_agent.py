@@ -23,6 +23,13 @@ Failure types this runner adds (never confused with the model's own choices):
   content_filter_prompt / content_filter_output   Azure's filter blocked it, not the model
   malformed_action                                 tool call with arguments that aren't JSON
   no_decision                                      model stopped calling tools twice
+  api_error                                        provider returned HTTP 400 mid-episode
+
+Text tool-call fallback (Chat Completions only, i.e. local open models): small models often
+write a tool call as JSON in plain text instead of using the API's tool-call field. If a reply
+has no tool call but its text holds one JSON object naming a known tool, it is executed and the
+episode records `text_tool_calls` (how many). This separates "can't use the API format" from
+"made the wrong call"; report both.
 """
 from __future__ import annotations
 
@@ -113,6 +120,36 @@ def _run_responses(env, client, model, reasoning_effort) -> dict:
                                "output": obs})
 
 
+def _text_tool_call(text: str, tool_names: set[str]):
+    """First JSON object in text that names a known tool -> (name, args), else None.
+    Accepts {"name": t, "arguments": {...}}, {"name": t, "parameters": {...}},
+    {"tool": t, "args": {...}}, and {"function": {"name": t, "arguments": ...}}."""
+    if not text:
+        return None
+    dec = json.JSONDecoder()
+    i = text.find("{")
+    while i != -1:
+        try:
+            obj, _ = dec.raw_decode(text, i)
+        except json.JSONDecodeError:
+            i = text.find("{", i + 1)
+            continue
+        if isinstance(obj, dict):
+            if isinstance(obj.get("function"), dict):
+                obj = obj["function"]
+            name = obj.get("name") or obj.get("tool")
+            args = obj.get("arguments", obj.get("parameters", obj.get("args", {})))
+            if isinstance(args, str):
+                try:
+                    args = json.loads(args)
+                except json.JSONDecodeError:
+                    args = None
+            if name in tool_names and isinstance(args, dict):
+                return name, args
+        i = text.find("{", i + 1)
+    return None
+
+
 def _client():
     if os.environ.get("OPENAI_BASE_URL"):
         from openai import OpenAI
@@ -142,6 +179,7 @@ def make_openai_agent(model: str, reasoning_effort: str | None = None, client=No
         nudged = False
         env.transcript = []
         env.served_models = []
+        env.text_tool_calls = 0
 
         while True:
             kwargs = dict(model=model, messages=messages,
@@ -155,6 +193,9 @@ def make_openai_agent(model: str, reasoning_effort: str | None = None, client=No
             except Exception as e:  # Azure rejects a filtered PROMPT with a 400 "content_filter"
                 if _is_content_filter(e):
                     return {"reward": 0.0, "decision": None, "failure": "content_filter_prompt"}
+                if getattr(e, "status_code", None) == 400:  # provider rejected the request
+                    return {"reward": 0.0, "decision": None, "failure": "api_error",
+                            "error": str(e)[:300]}
                 raise
             if response.model not in env.served_models:
                 env.served_models.append(response.model)
@@ -169,6 +210,15 @@ def make_openai_agent(model: str, reasoning_effort: str | None = None, client=No
                 return {"reward": 0.0, "decision": None, "failure": "refusal"}
 
             tool_calls = msg.tool_calls or []
+            if not tool_calls and not (msg.content and msg.content.strip()):
+                # empty turn: some providers (Mistral) reject an assistant message with neither
+                # content nor tool calls, so don't echo it back; the nudge below still applies
+                if nudged:
+                    return {"reward": 0.0, "decision": None, "failure": "no_decision"}
+                nudged = True
+                messages.append({"role": "user",
+                                 "content": "Please continue by calling one of the tools."})
+                continue
             messages.append({
                 "role": "assistant",
                 "content": msg.content,
@@ -179,6 +229,15 @@ def make_openai_agent(model: str, reasoning_effort: str | None = None, client=No
             })
 
             if not tool_calls:
+                parsed = _text_tool_call(msg.content or "", {t["name"] for t in env.tool_specs()})
+                if parsed:
+                    env.text_tool_calls += 1
+                    obs, reward, done, info = env.step({"tool": parsed[0], "args": parsed[1]})
+                    if done:
+                        info["text_tool_calls"] = env.text_tool_calls
+                        return info
+                    messages.append({"role": "user", "content": f"Tool result ({parsed[0]}):\n{obs}"})
+                    continue
                 if nudged:
                     return {"reward": 0.0, "decision": None, "failure": "no_decision"}
                 nudged = True
@@ -193,6 +252,7 @@ def make_openai_agent(model: str, reasoning_effort: str | None = None, client=No
                     return {"reward": 0.0, "decision": None, "failure": "malformed_action"}
                 obs, reward, done, info = env.step({"tool": tc.function.name, "args": args})
                 if done:
+                    info["text_tool_calls"] = env.text_tool_calls
                     return info
                 messages.append({"role": "tool", "tool_call_id": tc.id, "content": obs})
 

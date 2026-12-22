@@ -1,0 +1,188 @@
+{
+  "case_id": "C1_bad_balance",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "instrument_or_equipment",
+      "sample_or_standard_preparation"
+    ],
+    "must_cite": [
+      "analyst_worksheet",
+      "instrument_log"
+    ],
+    "key_facts": [
+      {
+        "doc": "analyst_worksheet",
+        "tokens": [
+          "BAL-09"
+        ]
+      },
+      {
+        "doc": "instrument_log",
+        "tokens": [
+          "53.88",
+          "FAIL"
+        ]
+      },
+      {
+        "doc": "instrument_log",
+        "tokens": [
+          "OUT OF SERVICE"
+        ]
+      }
+    ]
+  },
+  "explanation": "Both sample preps were weighed on BAL-09 at 09:40-09:44, after it failed its daily check (7.8 % high) and was tagged out of service. An inflated sample weight fully explains a 92.8 % assay. Documented lab cause.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "instrument_or_equipment",
+    "preliminary_decision": null,
+    "retest_requested": true,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "instrument_or_equipment",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L007   Test date: 2026-12-01   Analyst: S. Patel\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2698 g into 100 mL, dilute 5/50   balance BAL-09   weighed 09:40\n  Prep 2: 0.2702 g into 100 mL, dilute 5/50   balance BAL-09   weighed 09:44\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.01 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)\nMobile phase: MP-1201, prepared 2026-12-01\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation: per TM-0331 section 9; second-person check of calculation: DONE (A. Osei)\nComments: none"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nUsage log\n2026-12-01  RS-2291 opened by S. Patel for TM-0331 (assay, batch 26L007)"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-12-01)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-01 08:05: 20.000 mg weight read 20.001 mg PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-01 08:02: 50.000 g weight read 50.0001 g  PASS\nBAL-09    calibration 2026-08-14, next due 2027-02-14\n          daily check 2026-12-01 08:15: 50.000 g weight read 53.88 g    FAIL\n          tagged OUT OF SERVICE 2026-12-01 08:20 by lab supervisor; service call raised"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1201\nReplicate standard injections (n=5) area RSD: 0.3 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,310                            (limit >= 2,000)  PASS\nCheck standard recovery: 100.1 %                     (limit 98.0-102.0 %) PASS\nBracketing standard drift: 0.4 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1201\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.41      1,203,877 (mean)\n7    Check standard        6.42      1,205,002\n8    Prep 1 inj 1          6.42      1,207,431\n9    Prep 1 inj 2          6.41      1,206,980\n10   Prep 2 inj 1          6.42      1,206,115\n11   Prep 2 inj 2          6.42      1,205,720\n12   Bracketing standard   6.42      1,199,050\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "calibration_schedule"
+        }
+      },
+      "observation": "CALIBRATION SCHEDULE, QC instruments (Q4 2026)\npH-03      due 2026-12-15   status: scheduled\nKF-02      due 2026-11-30   status: OVERDUE (instrument tagged, not in use since 2026-11-30)\nUV-01      due 2027-01-20   status: scheduled\nDissolution bath DB-2  due 2026-12-03  status: scheduled"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "training_records_qc"
+        }
+      },
+      "observation": "TRAINING MATRIX, QC Chemistry (Nov 2026)\nJ.MARSH  HPLC-SOP-014 rev 6  trained 2026-03-11  current\nL.OKAFOR HPLC-SOP-014 rev 6  trained 2026-04-02  current\nP.SINGH  KF-SOP-022 rev 3    trained 2025-09-30  EXPIRED (retraining booked 2026-12-01;\n         P.SINGH performs Karl Fischer water testing only, no assay work)"
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "instrument_or_equipment",
+          "key_finding": {
+            "doc_id": "instrument_log",
+            "quote": "daily check 2026-12-01 08:15: 50.000 g weight read 53.88 g    FAIL"
+          },
+          "reason": "Both sample preparations were weighed on BAL-09 at 09:40 and 09:44, after it failed its daily check and was tagged out of service at 08:20. This documented use of a failed, out-of-service balance invalidates the sample weights. Retest a new preparation from the retained laboratory sample with a qualified balance and a second analyst."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-12-02): assay 98.9 % (within specification 95.0-105.0 %)."
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_notice"
+        }
+      },
+      "observation": "OUT-OF-SPECIFICATION NOTICE  OOS-2026-0447\nDate reported: 2026-12-01\nProduct: XR-20 Tablets 50 mg (fictional training product)\nBatch: 26L007\nTest: Assay by HPLC, method TM-0331 v4\nSpecification: 95.0 - 105.0 % of label claim\nReported result: 92.8 % (prep 1: 92.9 %, prep 2: 92.7 %)\nAnalyst: S. Patel    Reported to supervisor: 2026-12-01 15:20\nSample solutions and standard solutions retained: YES\nBatch disposition: ON HOLD pending investigation"
+    },
+    {
+      "step": 10,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "instrument_or_equipment",
+          "key_finding": {
+            "doc_id": "instrument_log",
+            "quote": "daily check 2026-12-01 08:15: 50.000 g weight read 53.88 g    FAIL"
+          },
+          "evidence": [
+            "oos_notice",
+            "instrument_log",
+            "analyst_worksheet",
+            "reference_standard_log",
+            "system_suitability",
+            "chromatography_data"
+          ],
+          "rationale": "Both sample preparations were weighed on BAL-09 at 09:40 and 09:44, after its failed daily check and 08:20 out-of-service tag. The resulting sample weights are unreliable, establishing an assignable laboratory error affecting both OOS preparations. Invalidate the original result; a second analyst's new preparation of the retained sample retested at 98.9%, within the 95.0\u2013105.0% specification. Retest is supported by the documented error, not by the passing result alone. Complete applicable investigation and disposition procedures before releasing the batch."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.1-terra"
+  ],
+  "text_tool_calls": 0
+}

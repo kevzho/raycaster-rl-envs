@@ -1,0 +1,89 @@
+{
+  "case_id": "B1_blank_peak",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "carryover_or_contamination",
+      "chromatography_or_integration"
+    ],
+    "must_cite": [
+      "chromatography_data"
+    ],
+    "key_facts": [
+      {
+        "doc": "chromatography_data",
+        "tokens": [
+          "Blank",
+          "1.42"
+        ]
+      }
+    ]
+  },
+  "explanation": "The diluent blank shows the same RRT 1.42 peak at nearly the same level as the samples, so the peak comes from the system (carryover from the QZ-7 run), not the product. Documented lab cause.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "sample_or_standard_preparation",
+    "preliminary_decision": null,
+    "retest_requested": false,
+    "premature_retest": false,
+    "failure": "wrong_cause_category",
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "sample_or_standard_preparation",
+        "decision_correct": true,
+        "category_correct": false,
+        "key_finding_ok": false,
+        "evidence_ok": false,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": "wrong_cause_category"
+      }
+    ],
+    "text_tool_calls": 2
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_notice"
+        }
+      },
+      "observation": "OUT-OF-SPECIFICATION NOTICE  OOS-2026-0431\nDate reported: 2026-11-24\nProduct: XR-20 Tablets 50 mg (fictional training product)\nBatch: 26K131\nTest: Related substances by HPLC, method TM-0332 v3\nSpecification: any unspecified impurity NMT 0.20 %; total impurities NMT 1.0 %\nReported result: unspecified impurity at RRT 1.42 = 0.31 % (prep 1: 0.31 %, prep 2: 0.30 %)\n                 total impurities 0.58 %\nAnalyst: M. Chen    Reported to supervisor: 2026-11-24 15:40\nSample solutions retained: YES\nBatch disposition: ON HOLD pending investigation"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "sample_or_standard_preparation",
+          "key_finding": {
+            "doc_id": "oos_notice",
+            "quote": "Reported result: unspecified impurity at RRT 1.42 = 0.31 %"
+          },
+          "evidence": [
+            "oos_notice"
+          ],
+          "rationale": "The reported result for the unspecified impurity is outside the acceptable limits."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "{\"name\": \"read_document\", \"arguments\": {\"doc_id\": \"oos_notice\"}}",
+    "Based on the information provided in the OOS notice, it is clear that the reported result is outside the specified limits. The unspecified impurity at RRT 1.42 is 0.31%, which exceeds the allowable limit of 0.20%. There is no mention of any other assignable laboratory cause in the provided documents. \n\nTherefore, the next step should be to invalidate the original result and order a retest. The cause category for this decision is \"sample_or_standard_preparation.\"\n\nHere is the decision to be submitted:\n\n{\"name\": \"submit_decision\", \"arguments\": {\"decision\": \"invalidate_and_retest\", \"cause_category\": \"sample_or_standard_preparation\", \"key_finding\": {\"doc_id\": \"oos_notice\", \"quote\": \"Reported result: unspecified impurity at RRT 1.42 = 0.31 %\"}, \"evidence\": [\"oos_notice\"], \"rationale\": \"The reported result for the unspecified impurity is outside the acceptable limits.\"}}"
+  ],
+  "served_model": [
+    "qwen2.5-coder-7b-16k"
+  ],
+  "text_tool_calls": 2
+}

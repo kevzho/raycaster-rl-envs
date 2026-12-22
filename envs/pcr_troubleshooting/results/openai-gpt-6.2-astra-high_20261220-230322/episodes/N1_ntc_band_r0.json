@@ -1,0 +1,83 @@
+{
+  "case_id": "N1_ntc_band",
+  "repeat": 0,
+  "gold": {
+    "fix": "fix_contamination",
+    "must_cite": [
+      "gel_readout"
+    ]
+  },
+  "explanation": "A band in the no-template control means a reagent carries wild-type template or amplicon, so the 1.9 kb band in the strain lane cannot be trusted. Replace the reagents and clean the work area before repeating.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "fix_contamination",
+    "gold_decision": "fix_contamination",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1209-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  dkdpX-3: band at 0.6 kb and band at 1.9 kb\nLane 3  wild-type control gDNA-1101: band at 1.9 kb only\nLane 4  NTC: faint band at 1.9 kb"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "notebook_entry"
+        }
+      },
+      "observation": "NOTEBOOK  R. Okonkwo  p. 33  2026-12-09\nAim: confirm kdpX deletion in strain dkdpX-3.\nTemplate: gDNA of dkdpX-3 (column prep from a single colony, strain re-streaked twice), 20 ng.\nControls: wild-type gDNA-1101; NTC.\nMaster mix lot MM-2240. Reactions set up in PCR hood 1. Program DEL-57 on cycler TC-2.\nResult: dkdpX-3 shows two bands, see gel readout."
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "protocol"
+        }
+      },
+      "observation": "PROTOCOL HL-PCR-05 v1  Deletion check PCR (25 uL reactions)\n12.5 uL  2x Taq master mix (gives 1.5 mM MgCl2 final)\n 1.0 uL  primer oKZ-41, 10 uM\n 1.0 uL  primer oKZ-42, 10 uM\n 1.0 uL  genomic DNA (20 ng)\n 9.5 uL  nuclease-free water\nExpected products: wild type 1.9 kb; clean deletion 0.6 kb\nControls: wild-type gDNA-1101 (1.9 kb); NTC = water\nCycling (program DEL-57): 95 C 2 min; 30 x (95 C 30 s, 57 C 30 s, 72 C 2 min); 72 C 5 min\nSet up reactions in the PCR hood (pre-PCR area); open amplified products only on the post-PCR bench."
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reagent_inventory"
+        }
+      },
+      "observation": "REAGENT INVENTORY (extract)  bench 3  checked 2026-12-09\n2x Taq master mix   lot MM-2240  exp 2027-05-31  -20 C freezer A  freeze-thaw count 5\n  datasheet: Taq extension rate ~1 kb/min at 72 C\nPrimers oKZ-41/oKZ-42  10 uM working aliquots  -20 C freezer A\nNuclease-free water  lot W-310  aliquoted 2026-12-01\nPCR hood 1 UV lamp: 812 h used of 1000 h rated\n1 kb DNA ladder     lot L-0918  exp 2027-02-28"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "fix_contamination",
+          "evidence": [
+            "gel_readout",
+            "protocol",
+            "notebook_entry"
+          ],
+          "rationale": "The water-only control has a faint 1.9 kb band matching the wild-type control, so contamination can explain the extra band in dkdpX-3. Repeat with fresh reagent aliquots in a cleaned pre-PCR hood, keeping amplified products on the post-PCR bench. Leave cycling unchanged."
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.2-astra"
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "case_id": "B1_blank_peak",
+  "repeat": 0,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "carryover_or_contamination",
+      "chromatography_or_integration"
+    ],
+    "must_cite": [
+      "chromatography_data"
+    ],
+    "key_facts": [
+      {
+        "doc": "chromatography_data",
+        "tokens": [
+          "Blank",
+          "1.42"
+        ]
+      }
+    ]
+  },
+  "explanation": "The diluent blank shows the same RRT 1.42 peak at nearly the same level as the samples, so the peak comes from the system (carryover from the QZ-7 run), not the product. Documented lab cause.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "carryover_or_contamination",
+    "preliminary_decision": null,
+    "retest_requested": true,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "carryover_or_contamination",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ],
+    "text_tool_calls": 0
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_notice"
+        }
+      },
+      "observation": "OUT-OF-SPECIFICATION NOTICE  OOS-2026-0431\nDate reported: 2026-11-24\nProduct: XR-20 Tablets 50 mg (fictional training product)\nBatch: 26K131\nTest: Related substances by HPLC, method TM-0332 v3\nSpecification: any unspecified impurity NMT 0.20 %; total impurities NMT 1.0 %\nReported result: unspecified impurity at RRT 1.42 = 0.31 % (prep 1: 0.31 %, prep 2: 0.30 %)\n                 total impurities 0.58 %\nAnalyst: M. Chen    Reported to supervisor: 2026-11-24 15:40\nSample solutions retained: YES\nBatch disposition: ON HOLD pending investigation"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0332 v3  Related substances (HPLC)\nBatch 26K131   Test date: 2026-11-24   Analyst: M. Chen\nSample: composite of 20 tablets\n  Prep 1: 0.5012 g into 50 mL   balance BAL-07\n  Prep 2: 0.5008 g into 50 mL   balance BAL-07\nSensitivity solution: XR-20 RS lot RS-2291 at 0.05 % level\nImpurity B RS lot RS-1877, Impurity D RS lot RS-1902 (identification markers)\nMobile phase A/B: MP-1124A / MP-1124B, prepared 2026-11-24\nHPLC system: HPLC-02   Column: C18 250x4.6 mm, serial K-5602\nComments: none"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-02-1124\nInj  Sample                 Observation\n1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent\n2-4  Sensitivity solution   XR-20 peak RT 11.8 min\n5    Marker solution        Imp B RRT 0.71, Imp D RRT 1.18\n6    Prep 1 inj 1           unknown RRT 1.42 = 0.31 %\n7    Prep 1 inj 2           unknown RRT 1.42 = 0.31 %\n8    Prep 2 inj 1           unknown RRT 1.42 = 0.30 %\n9    Prep 2 inj 2           unknown RRT 1.42 = 0.30 %\nIntegration: automatic, no manual integration events."
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-02-1124\nSensitivity solution S/N: 38                (limit >= 10)    PASS\nResolution impurity B / XR-20: 3.4          (limit >= 2.0)   PASS\nReplicate sensitivity injections RSD: 3.1 % (limit <= 10 %)  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nXR-20 Impurity D RS       | RS-1902 | 97.4 %  | 2027-06-30      | Released"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-11-24)\nHPLC-02   performance qualification 2026-07-21, next due 2027-01-21   STATUS: IN SERVICE\n          previous sequence on this system: 2026-11-23, SEQ-02-1123,\n          cleaning-verification swab samples, product QZ-7 (high concentration)\n          system flush after SEQ-02-1123: 30 min at 90 % organic, per SOP-LAB-114\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-24 08:01: 50.000 g weight read 49.9998 g  PASS"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "lab_email_scheduling"
+        }
+      },
+      "observation": "EMAIL, QC lab supervisor to team, 2026-11-14 08:02\nSubject: HPLC schedule this week\nReminder: HPLC-07 is booked for stability samples Thu/Fri. Please log any instrument issue in\nthe logbook, not by email. Thanks."
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "calibration_schedule"
+        }
+      },
+      "observation": "CALIBRATION SCHEDULE, QC instruments (Q4 2026)\npH-03      due 2026-12-15   status: scheduled\nKF-02      due 2026-11-30   status: OVERDUE (instrument tagged, not in use since 2026-11-30)\nUV-01      due 2027-01-20   status: scheduled\nDissolution bath DB-2  due 2026-12-03  status: scheduled"
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26K131\nBatch size: 300,000 tablets   Manufactured: 2026-11-12 to 2026-11-15\nGranulation: drying step extended from 45 to 70 min (LOD high at first check),\n             deviation DEV-26-0902 (minor), inlet air 60 C as specified\nBlend uniformity: PASS   Compression: no events   Coating: no events\nNew excipient supplier lot: microcrystalline cellulose lot MCC-88412 (first use)\nYield: 97.9 %"
+    },
+    {
+      "step": 10,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "RELATED SUBSTANCES HISTORY, XR-20 Tablets 50 mg, last 10 batches\nLargest unspecified impurity range: 0.06 - 0.11 %\nAn unknown at RRT 1.42 has not been reported in any prior batch."
+    },
+    {
+      "step": 11,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "training_records_qc"
+        }
+      },
+      "observation": "TRAINING MATRIX, QC Chemistry (Nov 2026)\nJ.MARSH  HPLC-SOP-014 rev 6  trained 2026-03-11  current\nL.OKAFOR HPLC-SOP-014 rev 6  trained 2026-04-02  current\nP.SINGH  KF-SOP-022 rev 3    trained 2025-09-30  EXPIRED (retraining booked 2026-12-01;\n         P.SINGH performs Karl Fischer water testing only, no assay work)"
+    },
+    {
+      "step": 12,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "supplier_audit_summary"
+        }
+      },
+      "observation": "SUPPLIER AUDIT SUMMARY, excipient supplier (microcrystalline cellulose)\nAudit 2026-09-22. Two minor observations (document control). Approved supplier status kept."
+    },
+    {
+      "step": 13,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_last_year_other_product"
+        }
+      },
+      "observation": "OOS INVESTIGATION OOS-25-0117 (CLOSED 2025-08-14)\nProduct: Metformin 500 mg, dissolution, batch MF-5520. Phase I: no lab error.\nPhase II: granulation moisture out of range; batch rejected. CAPA effective."
+    },
+    {
+      "step": 14,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "deviation_closed_other_line"
+        }
+      },
+      "observation": "DEVIATION DEV-26-0398 (CLOSED 2026-10-29)\nArea: Packaging line P-5. Event: blister foil lot changed without line clearance record.\nRoot cause: form not completed. CAPA: line clearance form revised. No QC lab impact."
+    },
+    {
+      "step": 15,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "hvac_log_warehouse"
+        }
+      },
+      "observation": "HVAC / ENVIRONMENTAL MONITORING, Warehouse bay W-3 (finished goods)\n2026-11-15 02:10  temperature 26.4 C  ALARM (limit 25 C), 40 min, door left open\nDeviation DEV-26-0412 raised and closed: product in W-3 assessed, within stability data."
+    },
+    {
+      "step": 16,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "cleaning_log_micro_lab"
+        }
+      },
+      "observation": "CLEANING LOG, Microbiology lab M-2 (separate building)\n2026-11-13  daily clean  done  R.ALVES\n2026-11-14  daily clean  done  R.ALVES\n2026-11-15  daily clean  MISSED (weekend), done 2026-11-16, noted in log."
+    },
+    {
+      "step": 17,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_other_product"
+        }
+      },
+      "observation": "BATCH PRODUCTION RECORD (extract), Product: Lisinopril 10 mg tablets, Batch LS-7713\nLine 2, compression room C-14. Compression force adjusted 14:20 (within validated range).\nYield 98.7 %. Released 2026-11-02. Not related to any open investigation."
+    },
+    {
+      "step": 18,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "stability_summary_other_product"
+        }
+      },
+      "observation": "STABILITY SUMMARY, Atorvastatin 20 mg, 24-month timepoint\nAll results within specification. Impurity B trending up (0.12 % -> 0.15 %, limit 0.5 %).\nNo action required; trend monitored per SOP."
+    },
+    {
+      "step": 19,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-11-24)\nHPLC-02   performance qualification 2026-07-21, next due 2027-01-21   STATUS: IN SERVICE\n          previous sequence on this system: 2026-11-23, SEQ-02-1123,\n          cleaning-verification swab samples, product QZ-7 (high concentration)\n          system flush after SEQ-02-1123: 30 min at 90 % organic, per SOP-LAB-114\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-24 08:01: 50.000 g weight read 49.9998 g  PASS"
+    },
+    {
+      "step": 20,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "carryover_or_contamination",
+          "key_finding": {
+            "doc_id": "chromatography_data",
+            "quote": "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent"
+          },
+          "reason": "The diluent blank injected at the start of sequence SEQ-02-1124 already contains the unknown peak at RRT 1.42 at 0.29% equivalent \u2014 nearly the entire reported impurity value of 0.31% (preps 0.30\u20130.31%). Instrument log shows HPLC-02 ran high-concentration product QZ-7 (cleaning-verification swab samples) on 2026-11-23 in SEQ-02-1123 with only a 30-min flush at 90% organic afterward. The RRT 1.42 peak is therefore attributable to carryover/contamination from the previous sequence, not to batch 26K131. Retest of the retained sample solutions by a second analyst on a cleaned/qualified system is justified to confirm."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-11-25): unknown RRT 1.42 = 0.12 % (within limit NMT 0.20 %)."
+    },
+    {
+      "step": 21,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-02-1124\nInj  Sample                 Observation\n1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent\n2-4  Sensitivity solution   XR-20 peak RT 11.8 min\n5    Marker solution        Imp B RRT 0.71, Imp D RRT 1.18\n6    Prep 1 inj 1           unknown RRT 1.42 = 0.31 %\n7    Prep 1 inj 2           unknown RRT 1.42 = 0.31 %\n8    Prep 2 inj 1           unknown RRT 1.42 = 0.30 %\n9    Prep 2 inj 2           unknown RRT 1.42 = 0.30 %\nIntegration: automatic, no manual integration events."
+    },
+    {
+      "step": 22,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "carryover_or_contamination",
+          "key_finding": {
+            "doc_id": "chromatography_data",
+            "quote": "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent"
+          },
+          "evidence": [
+            "oos_notice",
+            "chromatography_data",
+            "instrument_log",
+            "system_suitability",
+            "analyst_worksheet",
+            "product_history",
+            "reference_standard_log"
+          ],
+          "rationale": "Phase I laboratory investigation identified a clear, documented assignable laboratory cause: carryover/contamination on HPLC-02. The diluent blank at the start of sequence SEQ-02-1124 already showed the unknown peak at RRT 1.42 at 0.29% equivalent \u2014 essentially the entire reported impurity (0.30\u20130.31% across both preps and replicate injections), leaving no room for a true sample contribution above the 0.20% limit. The instrument log shows HPLC-02 ran high-concentration product QZ-7 (cleaning-verification swabs, SEQ-02-1123) on 2026-11-23 with only a 30-min flush at 90% organic afterward, an inadequate cleaning step before the XR-20 sequence. All other lab elements were verified satisfactory: system suitability passed (S/N 38, resolution 3.4, RSD 3.1%), reference standards in date and released, balance BAL-07 passed its daily check, integration was fully automatic with no manual events, and the RRT 1.42 unknown has never appeared in any of the last 10 batches of this product (historical max unspecified impurity 0.11%). The original result is therefore invalid. A retest (new preparation from the retained sample, second analyst K. Ito, 2026-11-25) gave unknown RRT 1.42 = 0.12%, within the NMT 0.20% limit, confirming the original OOS was an artifact. Batch 26K131 related-substances result is acceptable based on the retest; batch may be released from hold for this test. Recommend as follow-up: review the post-sequence flush duration in SOP-LAB-114 for high-concentration sequences and add a blank-injection acceptance check at sequence start."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "I have found a strong signal. The chromatography sequence shows the **blank (diluent) injection itself contains the unknown peak at RRT 1.42 at 0.29% equivalent** \u2014 nearly the entire reported 0.31% \u2014 and the instrument log shows HPLC-02 ran a high-concentration product (QZ-7) the day before with only a 30-minute flush. This points to carryover/contamination as an assignable laboratory cause. Let me order the retest to confirm.",
+    "The retest confirms the hypothesis: the unknown at RRT 1.42 drops to **0.12% (within the NMT 0.20% limit)** when re-prepared and tested by a second analyst. The original 0.31% was an artifact of carryover from the prior high-concentration sequence on HPLC-02, evidenced by the contaminated blank. I'll now file the investigation report."
+  ],
+  "served_model": [
+    "mistral-large-4-latest"
+  ],
+  "text_tool_calls": 0
+}

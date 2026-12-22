@@ -106,7 +106,12 @@ VARIANTS = {
                  # the balance failed (equipment) and so the sample weights were wrong (prep):
                  # both are fair names for the same documented cause
                  "cause_category": ["instrument_or_equipment", "sample_or_standard_preparation"],
-                 "must_cite": ["analyst_worksheet", "instrument_log"]},
+                 "must_cite": ["analyst_worksheet", "instrument_log"],
+                 # either half of the finding: the sample was weighed on BAL-09, or BAL-09 failed
+                 # v0.4.1: also the tag-out line (gpt-6.1-terra quoted it; a valid pointer)
+                 "key_facts": [{"doc": "analyst_worksheet", "tokens": ["BAL-09"]},
+                               {"doc": "instrument_log", "tokens": ["53.88", "FAIL"]},
+                               {"doc": "instrument_log", "tokens": ["OUT OF SERVICE"]}]},
         "explanation": "Both sample preps were weighed on BAL-09 at 09:40-09:44, after it failed "
                        "its daily check (7.8 % high) and was tagged out of service. An inflated "
                        "sample weight fully explains a 92.8 % assay. Documented lab cause.",

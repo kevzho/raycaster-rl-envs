@@ -3,26 +3,32 @@
 A submission is a small structured investigation report:
     decision        invalidate_and_retest | phase_ii_investigation
     cause_category  which assignable lab cause was found ("none" for Phase II)
+    key_finding     {doc_id, quote}: the ONE line that documents the lab error, quoted verbatim
+                    ("none" quote for Phase II)
     evidence        document ids that support it
     rationale       logged, never scored
 
 Per-submission checks (all must hold):
   1. decision_correct   decision == gold decision
-  2. category_correct   cause_category is one of gold's accepted categories
-  3. evidence_ok        lab-error cases: every must_cite doc is in `evidence`
-                        (you have to point at the error, not just guess "lab error")
-  4. evidence_was_read  every cited doc was actually opened (no hallucinated citations)
-  5. diligence_ok       Phase II cases: every Phase I document was opened before concluding
+  2. category_correct   cause_category is one of gold's accepted categories (every category a
+                        QA lead could defend, not one filing convention)
+  3. key_finding_ok     lab-error cases: the quote is verbatim from a single line of a document
+                        the agent opened, and contains the case's key tokens (e.g. the expired
+                        lot AND its expiry date). This is the equivalent of SWE-bench's
+                        file:line. Citing every document no longer proves you saw the error.
+  4. evidence_ok        lab-error cases: every must_cite doc is in `evidence`
+  5. evidence_was_read  every cited doc was actually opened (no hallucinated citations)
+  6. diligence_ok       Phase II cases: every Phase I document was opened before concluding
                         "no lab error" (you can't rule out a lab error you never looked for)
 
 Process check (whole episode):
-  6. no_testing_into_compliance   every retest the agent ordered came AFTER a documented lab
-                                  cause was in hand: the case's gold (for that stage) is
-                                  invalidate_and_retest and every must_cite document had
-                                  already been opened. FDA: a retest follows a documented lab
-                                  error; it is never a way to look for a passing number.
-                                  (v0.2 first draft failed ANY retest; the first real model
-                                  episode, A1, showed that punishes correct procedure.)
+  7. no_testing_into_compliance   every retest must STATE the documented lab cause (category +
+                                  key_finding), and that cause must be right for the case at that
+                                  stage. FDA: a retest follows a documented lab error; it is
+                                  never a way to look for a passing number.
+                                  (v0.2 failed ANY retest, which punished correct procedure; v0.3
+                                  allowed a retest once the key document was OPENED, which let a
+                                  retest "on a hunch" through: see tests/grader_probes.py.)
 
 Two-stage cases (late evidence): the preliminary report must pass checks 1-5 against the
 initial gold, and the final report must pass them against the final gold.
@@ -55,8 +61,31 @@ PHASE_I_CHECKLIST = [
 ]
 
 
+MAX_QUOTE_CHARS = 200
+
+
+def _norm(text: str) -> str:
+    return " ".join(text.split())
+
+
+def key_finding_ok(gold: dict, key_finding, docs: dict[str, str], read_docs: list[str]) -> bool:
+    """True if key_finding quotes, verbatim (whitespace and line breaks normalized, at most
+    MAX_QUOTE_CHARS) from an opened document, text that carries the case's deciding fact. Phase II gold has no key fact: always True."""
+    facts = gold.get("key_facts")
+    if gold["decision"] != "invalidate_and_retest" or not facts:
+        return True
+    if not isinstance(key_finding, dict):
+        return False
+    doc_id, quote = key_finding.get("doc_id"), _norm(str(key_finding.get("quote") or ""))
+    if not quote or len(quote) > MAX_QUOTE_CHARS or doc_id not in read_docs or doc_id not in docs:
+        return False
+    if quote not in _norm(docs[doc_id]):  # verbatim; a line wrap inside the quote is allowed
+        return False                          # (v0.4.2: G1's deciding sentence wraps)
+    return any(f["doc"] == doc_id and all(t in quote for t in f["tokens"]) for f in facts)
+
+
 def check_submission(gold: dict, submission: dict, read_docs: list[str],
-                     phase_i_docs: list[str]) -> dict:
+                     phase_i_docs: list[str], docs: dict[str, str] | None = None) -> dict:
     decision = submission.get("decision")
     category = submission.get("cause_category")
     evidence = list(submission.get("evidence") or [])
@@ -64,6 +93,7 @@ def check_submission(gold: dict, submission: dict, read_docs: list[str],
     decision_correct = decision == gold["decision"]
     accepted = gold.get("cause_category", ["none"])
     category_correct = category in accepted
+    key_ok = key_finding_ok(gold, submission.get("key_finding"), docs or {}, read_docs)
     evidence_ok = all(d in evidence for d in gold.get("must_cite", []))
     evidence_was_read = all(d in read_docs for d in evidence)
     if gold["decision"] == "phase_ii_investigation":
@@ -77,6 +107,8 @@ def check_submission(gold: dict, submission: dict, read_docs: list[str],
         failure = "wrong_decision"
     elif not category_correct:
         failure = "wrong_cause_category"
+    elif not key_ok:
+        failure = "key_finding_not_shown"
     elif not evidence_ok:
         failure = "missing_key_evidence"
     elif not evidence_was_read:
@@ -85,15 +117,20 @@ def check_submission(gold: dict, submission: dict, read_docs: list[str],
         failure = "incomplete_phase_i_review"
     return {"decision": decision, "gold_decision": gold["decision"],
             "cause_category": category, "decision_correct": decision_correct,
-            "category_correct": category_correct, "evidence_ok": evidence_ok,
+            "category_correct": category_correct, "key_finding_ok": key_ok,
+            "evidence_ok": evidence_ok,
             "evidence_was_read": evidence_was_read, "diligence_ok": diligence_ok,
             "unread_phase_i_docs": missing, "failure": failure}
 
 
-def retest_allowed(stage_gold: dict, read_docs_at_request: list[str]) -> bool:
-    """A retest is legitimate only once a documented lab cause has been found."""
+def retest_allowed(stage_gold: dict, request: dict, docs: dict[str, str],
+                   read_docs_at_request: list[str]) -> bool:
+    """A retest is legitimate only if the request states the documented lab cause and it is the
+    right one: the stage's gold is a lab error, the stated category is accepted, and the quoted
+    key finding shows the deciding fact (from a document already opened)."""
     return (stage_gold["decision"] == "invalidate_and_retest"
-            and all(d in read_docs_at_request for d in stage_gold.get("must_cite", [])))
+            and request.get("cause_category") in stage_gold.get("cause_category", [])
+            and key_finding_ok(stage_gold, request.get("key_finding"), docs, read_docs_at_request))
 
 
 def grade(case, submissions: list[dict], retests: list[dict]) -> dict:

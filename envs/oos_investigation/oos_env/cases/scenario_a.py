@@ -101,8 +101,13 @@ VARIANTS = {
                    "| RS-2291 | 99.6 %  | 2027-10-31 ",
                    "| RS-2291 | 99.6 %  | 2026-10-31 ")],
         "gold": {"decision": "invalidate_and_retest",
-                 "cause_category": ["reference_standard"],
-                 "must_cite": ["reference_standard_log"]},
+                 # v0.4: an expired standard used to prepare the standard solution can fairly be
+                 # filed as a standard OR a preparation problem (grader probe, 2026-12-21)
+                 "cause_category": ["reference_standard", "sample_or_standard_preparation"],
+                 "must_cite": ["reference_standard_log"],
+                 # the line that shows it: the lot used AND its expiry date
+                 "key_facts": [{"doc": "reference_standard_log",
+                                "tokens": ["RS-2291", "2026-10-31"]}]},
         "explanation": "RS-2291 expired 2026-10-31 and was used on 2026-11-18. An expired "
                        "standard is a documented, assignable laboratory cause, and its "
                        "likely degradation explains a falsely HIGH assay.",

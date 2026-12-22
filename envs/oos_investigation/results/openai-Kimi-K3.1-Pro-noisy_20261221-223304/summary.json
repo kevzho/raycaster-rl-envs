@@ -1,0 +1,129 @@
+{
+  "agent": "openai-Kimi-K3.1-Pro-noisy",
+  "repeats": 1,
+  "case_accuracy": 0.8461538461538461,
+  "case_pass^1": 0.8461538461538461,
+  "pair_accuracy": 0.75,
+  "pair_pass^1": 0.75,
+  "pair_flags": {
+    "unstable": 1
+  },
+  "failure_types": {
+    "api_error": 1,
+    "testing_into_compliance": 1
+  },
+  "pairs": [
+    {
+      "pair": "A-flip",
+      "type": "flip",
+      "cases": [
+        "A1_expired_std",
+        "A2_valid_std"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "A-invariance",
+      "type": "invariance",
+      "cases": [
+        "A2_valid_std",
+        "A3_distractor"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "phase_ii_investigation",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "B-flip",
+      "type": "flip",
+      "cases": [
+        "B1_blank_peak",
+        "B2_blank_clean"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "C-flip",
+      "type": "flip",
+      "cases": [
+        "C1_bad_balance",
+        "C2_good_balance"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "C-invariance",
+      "type": "invariance",
+      "cases": [
+        "C2_good_balance",
+        "C3_informal_retest"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "phase_ii_investigation",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "D-flip",
+      "type": "flip",
+      "cases": [
+        "D1_transcription_error",
+        "D2_printout_matches"
+      ],
+      "pass": true,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "phase_ii_investigation"
+      ]
+    },
+    {
+      "pair": "D-invariance",
+      "type": "invariance",
+      "cases": [
+        "D2_printout_matches",
+        "D3_gdp_correction"
+      ],
+      "pass": false,
+      "flag": "unstable",
+      "decisions": [
+        "phase_ii_investigation",
+        null
+      ]
+    },
+    {
+      "pair": "G-flip",
+      "type": "flip",
+      "cases": [
+        "G1_late_excursion_used",
+        "G2_late_excursion_unused"
+      ],
+      "pass": false,
+      "flag": null,
+      "decisions": [
+        "invalidate_and_retest",
+        "phase_ii_investigation"
+      ]
+    }
+  ]
+}

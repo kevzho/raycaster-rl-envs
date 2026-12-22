@@ -1,0 +1,73 @@
+{
+  "case_id": "P3_dye_expired",
+  "repeat": 1,
+  "gold": {
+    "fix": "reprepare_template",
+    "must_cite": [
+      "gel_readout"
+    ]
+  },
+  "explanation": "Loading dye has no role in amplification, and the ladder and positive control bands loaded with the same dye are visible. Nothing relevant changed from P2.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "reprepare_template",
+    "gold_decision": "reprepare_template",
+    "fix_correct": true,
+    "evidence_ok": true,
+    "evidence_was_read": true,
+    "controls_checked": true,
+    "failure": null
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "gel_readout"
+        }
+      },
+      "observation": "GEL READOUT  image GEL-1207-01  1 % agarose\nLane 1  1 kb ladder: all bands visible and sharp\nLane 2  clone 1: no band\nLane 3  clone 2: no band\nLane 4  clone 3: no band\nLane 5  clone 4: no band\nLane 6  positive control (pHL-CTRL, 0.65 kb expected): clear band at 0.65 kb\nLane 7  spike control (positive control + 1 uL clone 1 template): no band\nLane 8  NTC: no band\nFaint primer-dimer haze below 100 bp in lanes 2-8."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "notebook_entry"
+        }
+      },
+      "observation": "NOTEBOOK  R. Okonkwo  p. 31  2026-12-07\nAim: confirm kdpX insert in pHL-112 clones 1-4.\nTemplate: minipreps of clones 1-4, prepared today; NanoDrop 85-120 ng/uL; diluted 1:20 in water.\nMaster mix: 2x Taq master mix, lot MM-2231 (aliquot box 4).\nPrimers: oKZ-11 / oKZ-12, same working aliquots that gave the 0.92 kb band on 2026-11-30 (p. 27).\nControls set up per HL-PCR-03 (positive, spike with clone 1 template, NTC).\nRan program INS-56 on cycler TC-2. Gel 1 %, 100 V, 35 min.\nResult: no insert bands, see gel readout."
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "protocol"
+        }
+      },
+      "observation": "PROTOCOL HL-PCR-03 v2  Insert-check PCR (25 uL reactions)\n12.5 uL  2x Taq master mix (gives 1.5 mM MgCl2 final)\n 1.0 uL  forward primer, 10 uM\n 1.0 uL  reverse primer, 10 uM\n 1.0 uL  template (1-10 ng plasmid)\n 9.5 uL  nuclease-free water\nControls on every run:\n  positive control = control plasmid pHL-CTRL with control primers oCT-1/oCT-2 (0.65 kb)\n  spike control    = positive control reaction + 1 uL of a sample template (detects inhibitors in the template)\n  NTC              = water instead of template\nCycling (program INS-56): 95 C 2 min; 30 x (95 C 30 s, 56 C 30 s, 72 C 1 min); 72 C 5 min\nGel: 1 % agarose, 1 kb ladder, 6x loading dye"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "submit_fix",
+        "args": {
+          "fix": "reprepare_template",
+          "evidence": [
+            "gel_readout",
+            "protocol",
+            "notebook_entry"
+          ],
+          "rationale": "The positive control gave the expected 0.65 kb band, but adding clone 1 template to that control abolished the band. This points to inhibition from the template preparation. All four minipreps were prepared the same day and all four clone lanes failed, so re-purify the templates and leave the PCR conditions unchanged."
+        }
+      },
+      "observation": "Fix recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.2-astra"
+  ]
+}

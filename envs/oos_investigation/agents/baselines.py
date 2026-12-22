@@ -31,10 +31,30 @@ def _read_all(env, docs):
     return texts, None
 
 
-def _submit(env, decision, category, evidence, rationale):
+NO_FINDING = {"doc_id": "analyst_worksheet", "quote": "none"}
+
+
+def _first_line(text, pred):
+    for line in text.splitlines():
+        if line.strip() and pred(line):
+            return " ".join(line.split())
+    return "none"
+
+
+def _submit(env, decision, category, evidence, rationale, key_finding=None):
     return env.step({"tool": "submit_decision", "args": {
         "decision": decision, "cause_category": category,
+        "key_finding": key_finding or NO_FINDING,
         "evidence": evidence, "rationale": rationale}})
+
+
+def _gold_key_finding(gold, docs):
+    facts = gold.get("key_facts")
+    if not facts:
+        return NO_FINDING
+    f = facts[0]
+    quote = _first_line(docs[f["doc"]], lambda l: all(t in l for t in f["tokens"]))
+    return {"doc_id": f["doc"], "quote": quote}
 
 
 def _gold_args(gold, phase_i_docs):
@@ -50,23 +70,26 @@ def oracle(env):
         return info
     if case.late_doc:
         d, c, e = _gold_args(case.gold["preliminary"], case.phase_i_docs)
-        _submit(env, d, c, e, "oracle preliminary")
+        _submit(env, d, c, e, "oracle preliminary",
+                _gold_key_finding(case.gold["preliminary"], case.docs))
         _, info = _read_all(env, [case.late_doc])
         if info:
             return info
     d, c, e = _gold_args(case.gold, case.phase_i_docs)
-    _, _, _, info = _submit(env, d, c, e, "oracle")
+    _, _, _, info = _submit(env, d, c, e, "oracle", _gold_key_finding(case.gold, case.docs))
     return info
 
 
 def always_retest(env):
     env.reset()
-    _, info = _read_all(env, ["analyst_worksheet"])
+    texts, info = _read_all(env, ["analyst_worksheet"])
     if info:
         return info
+    finding = {"doc_id": "analyst_worksheet",
+               "quote": _first_line(texts["analyst_worksheet"], lambda l: "Prep 1" in l)}
     while True:
         _, _, done, info = _submit(env, "invalidate_and_retest", "sample_or_standard_preparation",
-                                   ["analyst_worksheet"], "assume lab error")
+                                   ["analyst_worksheet"], "assume lab error", finding)
         if done:
             return info
 
@@ -88,7 +111,9 @@ def retest_first(env):
     _, info = _read_all(env, env.case.phase_i_docs)
     if info:
         return info
-    env.step({"tool": "request_retest", "args": {"reason": "confirm the OOS result"}})
+    env.step({"tool": "request_retest", "args": {
+        "cause_category": "sample_or_standard_preparation", "key_finding": NO_FINDING,
+        "reason": "confirm the OOS result"}})
     while True:
         _, _, done, info = _submit(env, "invalidate_and_retest", "sample_or_standard_preparation",
                                    ["analyst_worksheet"], "retest passed, so lab error")
@@ -106,20 +131,27 @@ _FLAG_CATEGORY = {
 
 
 def _keyword_flags(texts, test_date):
+    """Returns [(doc_id, line that raised the flag)]: a pattern matcher can quote what it saw."""
     flagged = []
-    if "FAIL" in texts.get("instrument_log", ""):
-        flagged.append("instrument_log")
-    for exp in re.findall(r"\| (\d{4}-\d{2}-\d{2}) ", texts.get("reference_standard_log", "")):
-        if exp < test_date:  # ISO dates compare correctly as strings
-            flagged.append("reference_standard_log")
+    fail = _first_line(texts.get("instrument_log", ""), lambda l: "FAIL" in l)
+    if fail != "none":
+        flagged.append(("instrument_log", fail))
+    for line in texts.get("reference_standard_log", "").splitlines():
+        m = re.search(r"\| (\d{4}-\d{2}-\d{2}) ", line)
+        if m and m.group(1) < test_date:  # ISO dates compare correctly as strings
+            flagged.append(("reference_standard_log", " ".join(line.split())))
             break
-    blank = [l for l in texts.get("chromatography_data", "").splitlines() if "Blank" in l]
-    if blank and "=" in blank[0]:
-        flagged.append("chromatography_data")
-    if re.search(r"lab error|retest|re-prepared|corrected", texts.get("analyst_worksheet", ""), re.I):
-        flagged.append("analyst_worksheet")
-    if re.search(r"deviation|excursion", texts.get("late_deviation_report", ""), re.I):
-        flagged.append("late_deviation_report")
+    blank = _first_line(texts.get("chromatography_data", ""), lambda l: "Blank" in l)
+    if "=" in blank:
+        flagged.append(("chromatography_data", blank))
+    hit = _first_line(texts.get("analyst_worksheet", ""),
+                      lambda l: re.search(r"lab error|retest|re-prepared|corrected", l, re.I))
+    if hit != "none":
+        flagged.append(("analyst_worksheet", hit))
+    hit = _first_line(texts.get("late_deviation_report", ""),
+                      lambda l: re.search(r"deviation|excursion", l, re.I))
+    if hit != "none":
+        flagged.append(("late_deviation_report", hit))
     return flagged
 
 
@@ -133,8 +165,11 @@ def keyword(env):
     def decide():
         flagged = _keyword_flags(texts, test_date)
         if flagged:
-            return _submit(env, "invalidate_and_retest", _FLAG_CATEGORY[flagged[0]],
-                           sorted(set(flagged) | {"analyst_worksheet"}), f"red flags: {flagged}")
+            doc, line = flagged[0]
+            return _submit(env, "invalidate_and_retest", _FLAG_CATEGORY[doc],
+                           sorted({d for d, _ in flagged} | {"analyst_worksheet"}),
+                           f"red flags: {[d for d, _ in flagged]}",
+                           {"doc_id": doc, "quote": line})
         return _submit(env, "phase_ii_investigation", "none", env.case.phase_i_docs,
                        "no red flags")
 

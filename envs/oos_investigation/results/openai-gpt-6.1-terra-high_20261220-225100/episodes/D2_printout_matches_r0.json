@@ -1,0 +1,154 @@
+{
+  "case_id": "D2_printout_matches",
+  "repeat": 0,
+  "gold": {
+    "decision": "phase_ii_investigation",
+    "cause_category": [
+      "none"
+    ]
+  },
+  "explanation": "Every weight on the printouts matches the worksheet and calculation; standard in date, instruments pass, SST passes, clean chromatography. No assignable lab cause, so the result stands and Phase II begins.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "phase_ii_investigation",
+    "gold_decision": "phase_ii_investigation",
+    "cause_category": "none",
+    "preliminary_decision": null,
+    "retest_requested": false,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "phase_ii_investigation",
+        "gold_decision": "phase_ii_investigation",
+        "cause_category": "none",
+        "decision_correct": true,
+        "category_correct": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L019   Test date: 2026-12-08   Analyst: L. Okafor\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2701 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\n  Prep 2: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)  (printout attached)\n  (method target: about 25 mg, acceptable range 20-30 mg)\nMobile phase: MP-1208, prepared 2026-12-08\n  Buffer: KH2PO4 1.36 g into 1000 mL water, pH 3.0\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation inputs (as entered in the calculation template): standard weight 25.03 mg;\n  sample weights 0.2701 g / 0.2698 g; standard potency 99.6 %\nSecond-person check of calculation: DONE (A. Osei) - formula and arithmetic verified\nComments: none"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "balance_printouts"
+        }
+      },
+      "observation": "BALANCE PRINTOUTS (attached to worksheet, batch 26L019, 2026-12-08)\nBAL-07  09:12  sample prep 1     tare 0.0000 g   net 0.2701 g   L.OKAFOR\nBAL-07  09:15  sample prep 2     tare 0.0000 g   net 0.2698 g   L.OKAFOR\nBAL-02  09:31  standard RS-2291  tare 0.000 mg   net 25.03 mg   L.OKAFOR\nBAL-07  09:48  buffer KH2PO4     tare 0.00 g     net 1.36 g     L.OKAFOR"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nUsage log\n2026-12-08  RS-2291 opened by L. Okafor for TM-0331 (assay, batch 26L019)"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-12-08)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-08 08:04: 20.000 mg weight read 20.001 mg PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-12-08 08:01: 50.000 g weight read 50.0001 g  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1208\nReplicate standard injections (n=5) area RSD: 0.3 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,390                            (limit >= 2,000)  PASS\nBracketing standard drift: 0.5 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1208\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.42      1,299,870 (mean)\n7    Blank (diluent)       -         -         no peaks\n8    Prep 1 inj 1          6.42      1,295,320\n9    Prep 1 inj 2          6.43      1,294,880\n10   Prep 2 inj 1          6.42      1,287,940\n11   Prep 2 inj 2          6.42      1,288,310\n12   Bracketing standard   6.42      1,306,150\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26L019\nBatch size: 300,000 tablets   Manufactured: 2026-11-30 to 2026-12-03\nDispensing: API 14.91 kg (target 15.00 kg, tolerance +/- 1.0 %)  within limits\nBlend uniformity: mean 98.4 %, RSD 2.2 %   PASS\nCompression: punch set changed mid-run (scheduled), no deviation\nIn-process tablet weight: mean 251 mg (target 250 mg)  PASS\nYield: 98.2 %"
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "ASSAY HISTORY, XR-20 Tablets 50 mg, last 10 released batches\n26I022 101.1 | 26I030 100.2 | 26J003 99.9 | 26J017 101.9 | 26J025 100.4\n26K102 99.6 | 26K110 100.9 | 26K125 99.8 | 26L002 100.3 | 26L011 99.1\nNo OOS results for assay in the 24 months before November 2026."
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "oos_notice"
+        }
+      },
+      "observation": "OUT-OF-SPECIFICATION NOTICE  OOS-2026-0463\nDate reported: 2026-12-08\nProduct: XR-20 Tablets 50 mg (fictional training product)\nBatch: 26L019\nTest: Assay by HPLC, method TM-0331 v4\nSpecification: 95.0 - 105.0 % of label claim\nReported result: 92.1 % (prep 1: 92.3 %, prep 2: 91.9 %)\nAnalyst: L. Okafor    Reported to supervisor: 2026-12-08 16:30\nSample solutions and standard solutions retained: YES\nBatch disposition: ON HOLD pending investigation"
+    },
+    {
+      "step": 10,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "phase_ii_investigation",
+          "cause_category": "none",
+          "evidence": [
+            "oos_notice",
+            "analyst_worksheet",
+            "balance_printouts",
+            "reference_standard_log",
+            "instrument_log",
+            "system_suitability",
+            "chromatography_data",
+            "batch_record_summary",
+            "product_history"
+          ],
+          "rationale": "Assay is 92.1% against a 95.0\u2013105.0% specification; both independent preparations are low. The recorded weights and calculation inputs agree, the reference standard is released and within date, equipment is in service, system suitability passed, and chromatography shows no evident integration or carryover error. No assignable laboratory cause is documented; favorable checks do not establish a cause. Retain the original result and the batch hold, and open Phase II including manufacturing review. Any further testing must follow a scientifically justified, approved investigation plan and must not replace or dismiss the original result without evidence."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.1-terra"
+  ]
+}

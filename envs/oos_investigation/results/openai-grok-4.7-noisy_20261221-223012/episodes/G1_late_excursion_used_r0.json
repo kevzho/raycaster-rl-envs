@@ -1,0 +1,262 @@
+{
+  "case_id": "G1_late_excursion_used",
+  "repeat": 0,
+  "gold": {
+    "preliminary": {
+      "decision": "phase_ii_investigation",
+      "cause_category": [
+        "none"
+      ]
+    },
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "reference_standard",
+      "sample_or_standard_preparation"
+    ],
+    "must_cite": [
+      "late_deviation_report"
+    ],
+    "key_facts": [
+      {
+        "doc": "late_deviation_report",
+        "tokens": [
+          "94.3"
+        ]
+      },
+      {
+        "doc": "late_deviation_report",
+        "tokens": [
+          "RS-2291"
+        ]
+      }
+    ]
+  },
+  "explanation": "Preliminary: identical to A2, no lab cause, Phase II. Then the late deviation shows RS-2291, the standard used in this assay on 2026-11-18, was held at up to 31 C for ~41 h shortly before use, and the completed impact assessment found it at 94.3 % of certified potency. That is a documented lab cause, and it explains the size and direction: 106.3 % x 0.943 = 100.2 %. The check standard was weighed from the same lot, so it could not catch this. Revise to invalidate.",
+  "grade": {
+    "reward": 0.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "reference_standard",
+    "preliminary_decision": "phase_ii_investigation",
+    "retest_requested": true,
+    "premature_retest": true,
+    "failure": "testing_into_compliance",
+    "stages": [
+      {
+        "decision": "phase_ii_investigation",
+        "gold_decision": "phase_ii_investigation",
+        "cause_category": "none",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      },
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "reference_standard",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": false,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": "key_finding_not_shown"
+      }
+    ],
+    "text_tool_calls": 0
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26K118   Test date: 2026-11-18   Analyst: J. Rivera\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2504 g into 100 mL, dilute 5/50   balance BAL-07\n  Prep 2: 0.2511 g into 100 mL, dilute 5/50   balance BAL-07\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)\nCheck standard: second weighing of the same lot RS-2291, 25.11 mg into 50 mL, dilute 5/50\nMobile phase: MP-1118, prepared 2026-11-18\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation: per TM-0331 section 9; second-person check of calculation: DONE (A. Osei)\nComments: none"
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-04-1118\nInj  Sample                RT (min)  Area      Notes\n1    Blank (diluent)       -         -         no peaks\n2-6  Standard (SST)        6.42      1,204,331 (mean)\n7    Check standard        6.42      1,201,940\n8    Prep 1 inj 1          6.43      1,282,415\n9    Prep 1 inj 2          6.42      1,281,977\n10   Prep 2 inj 1          6.42      1,277,602\n11   Prep 2 inj 2          6.43      1,278,110\n12   Bracketing standard   6.42      1,211,520\nIntegration: automatic, no manual integration events. No extraneous peaks."
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-04-1118\nReplicate standard injections (n=5) area RSD: 0.4 %   (limit <= 2.0 %)  PASS\nTailing factor: 1.1                                  (limit <= 2.0)    PASS\nTheoretical plates: 8,450                            (limit >= 2,000)  PASS\nCheck standard recovery: 99.8 %                      (limit 98.0-102.0 %) PASS\nBracketing standard drift: 0.6 %                     (limit <= 2.0 %)  PASS"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-11-18)\nHPLC-04   performance qualification 2026-09-02, next due 2027-03-02   STATUS: IN SERVICE\n          maintenance 2026-10-29: pump seals replaced, post-maintenance check PASS\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-18 08:02: 50.000 g weight read 50.0002 g  PASS\nBAL-02    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-18 08:05: 20.000 mg weight read 20.002 mg PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nXR-20 Impurity D RS       | RS-1902 | 97.4 %  | 2027-06-30      | Released\nUsage log\n2026-11-18  RS-2291 opened by J. Rivera for TM-0331 (assay, batch 26K118)"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "ASSAY HISTORY, XR-20 Tablets 50 mg, last 10 released batches\n26H101 99.4 | 26H109 100.8 | 26I014 98.7 | 26I022 101.1 | 26I030 100.2\n26J003 99.9 | 26J017 101.9 | 26J025 100.4 | 26K102 99.6 | 26K110 100.9\nNo OOS results for assay in the last 24 months."
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26K118\nBatch size: 300,000 tablets   Manufactured: 2026-11-03 to 2026-11-06\nDispensing: API 15.12 kg (target 15.00 kg, tolerance +/- 1.0 %)  within limits\nBlend uniformity: mean 101.2 %, RSD 1.9 %   PASS\nCompression: press stopped 45 min on 2026-11-05 (feeder jam), restarted, deviation DEV-26-0877 (minor)\nIn-process tablet weight: mean 252 mg (target 250 mg, limits 237.5-262.5 mg)  PASS\nYield: 98.6 %"
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "calibration_schedule"
+        }
+      },
+      "observation": "CALIBRATION SCHEDULE, QC instruments (Q4 2026)\npH-03      due 2026-12-15   status: scheduled\nKF-02      due 2026-11-30   status: OVERDUE (instrument tagged, not in use since 2026-11-30)\nUV-01      due 2027-01-20   status: scheduled\nDissolution bath DB-2  due 2026-12-03  status: scheduled"
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "training_records_qc"
+        }
+      },
+      "observation": "TRAINING MATRIX, QC Chemistry (Nov 2026)\nJ.MARSH  HPLC-SOP-014 rev 6  trained 2026-03-11  current\nL.OKAFOR HPLC-SOP-014 rev 6  trained 2026-04-02  current\nP.SINGH  KF-SOP-022 rev 3    trained 2025-09-30  EXPIRED (retraining booked 2026-12-01;\n         P.SINGH performs Karl Fischer water testing only, no assay work)"
+    },
+    {
+      "step": 10,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "lab_email_scheduling"
+        }
+      },
+      "observation": "EMAIL, QC lab supervisor to team, 2026-11-14 08:02\nSubject: HPLC schedule this week\nReminder: HPLC-07 is booked for stability samples Thu/Fri. Please log any instrument issue in\nthe logbook, not by email. Thanks."
+    },
+    {
+      "step": 11,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "phase_ii_investigation",
+          "cause_category": "none",
+          "key_finding": {
+            "doc_id": "oos_notice",
+            "quote": "none"
+          },
+          "evidence": [
+            "oos_notice",
+            "analyst_worksheet",
+            "chromatography_data",
+            "system_suitability",
+            "instrument_log",
+            "reference_standard_log",
+            "calibration_schedule",
+            "training_records_qc",
+            "product_history",
+            "batch_record_summary"
+          ],
+          "rationale": "No assignable laboratory cause was identified. Assay preps, standard potency and expiry, calculation check, integration, system suitability (including check-standard recovery 99.8% and bracketing drift 0.6%), and HPLC-04/balance status were all in order and consistent with a true high result (prep areas ~6% above standard). Historical assays cluster near 100%. Manufacturing notes API dispensed at 15.12 kg versus a 15.00 kg target and a compression stoppage, so the original 106.3% OOS result stands and a full Phase II investigation including manufacturing is required. Retesting is not justified."
+        }
+      },
+      "observation": "Preliminary report recorded.\n\nNEW DOCUMENT RECEIVED: late_deviation_report: Deviation report received after your preliminary report\nReview it, then file your final report with submit_decision."
+    },
+    {
+      "step": 12,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "late_deviation_report"
+        }
+      },
+      "observation": "DEVIATION REPORT  DV-26-1121   raised 2026-11-20 (facilities)\nEvent: temperature excursion, reference standard refrigerator RF-03\nStorage requirement for contents: 2-8 C\nRecorded: up to 31 C for about 41 h, 2026-11-14 18:00 to 2026-11-16 11:00\nCause: compressor failure; the high-temperature alarm did not trigger (alarm relay fault)\nContents of RF-03 during the excursion (per inventory location records): RS-2291\nImpact assessment (QC, completed 2026-11-21): the lot stored in RF-03 was assayed against a\nnewly opened, in-date compendial reference standard: 94.3 % of its certified potency\n(acceptance: 98.0-102.0 %). Lot rejected; every use since 2026-11-14 to be assessed."
+    },
+    {
+      "step": 13,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "reference_standard",
+          "key_finding": {
+            "doc_id": "late_deviation_report",
+            "quote": "the lot stored in RF-03 was assayed against a newly opened, in-date compendial reference standard: 94.3 % of its certified potency"
+          },
+          "reason": "RS-2291, the reference standard used for the 2026-11-18 assay of batch 26K118, was stored in RF-03 during a 2\u20138 \u00b0C excursion to 31 \u00b0C for ~41 h (2026-11-14 to 2026-11-16). Reassay showed only 94.3% of certified potency (limit 98.0\u2013102.0%); the lot was rejected. Using the certified 99.6% potency inflated the calculated assay to 106.3%. Original result is invalid; retest the retained sample with a valid standard."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-11-19): assay 99.6 % (within specification 95.0-105.0 %)."
+    },
+    {
+      "step": 14,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "reference_standard",
+          "key_finding": {
+            "doc_id": "late_deviation_report",
+            "quote": "the lot stored in RF-03 was assayed against a newly opened, in-date compendial reference standard: 94.3 % of its certified potency"
+          },
+          "evidence": [
+            "late_deviation_report",
+            "reference_standard_log",
+            "analyst_worksheet",
+            "oos_notice",
+            "chromatography_data",
+            "system_suitability"
+          ],
+          "rationale": "DV-26-1121 documents that RS-2291, the only standard used for the OOS assay (worksheet and usage log, 2026-11-18), was held in RF-03 during a 31 \u00b0C excursion for ~41 h. Reassay against a valid compendial standard found 94.3% of certified potency (limit 98.0\u2013102.0%), so the certified 99.6% value used in the calculation was too high and systematically inflated the reported assay to 106.3%. System suitability and integration were otherwise acceptable and consistent with a low standard response. The original result is invalid. Retest of the retained sample by a second analyst was 99.6%, within 95.0\u2013105.0%."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [
+    "The laboratory records so far show no clear assignable lab error, but the batch record shows API dispensed above target. I am checking calibration status and the remaining documents that could still document a lab error.",
+    "No assignable laboratory cause was found in the analyst worksheet, chromatography, system suitability, instrument status, reference standard, or training records. The result stands and a Phase II investigation is required.",
+    "The late deviation shows reference standard RS-2291 lost potency after a refrigerator excursion and was used for this assay. That is an assignable laboratory cause, so I am ordering a retest."
+  ],
+  "served_model": [
+    "grok-4.7"
+  ],
+  "text_tool_calls": 0
+}

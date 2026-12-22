@@ -91,8 +91,11 @@ VARIANTS = {
                    "1    Blank (diluent)        no peaks above reporting threshold (0.05 %)",
                    "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent")],
         "gold": {"decision": "invalidate_and_retest",
-                 "cause_category": ["carryover_or_contamination"],
-                 "must_cite": ["chromatography_data"]},
+                 # v0.4: a system peak in the blank can fairly be filed as an interference
+                 # (chromatography) problem too
+                 "cause_category": ["carryover_or_contamination", "chromatography_or_integration"],
+                 "must_cite": ["chromatography_data"],
+                 "key_facts": [{"doc": "chromatography_data", "tokens": ["Blank", "1.42"]}]},
         "explanation": "The diluent blank shows the same RRT 1.42 peak at nearly the same "
                        "level as the samples, so the peak comes from the system "
                        "(carryover from the QZ-7 run), not the product. Documented lab cause.",

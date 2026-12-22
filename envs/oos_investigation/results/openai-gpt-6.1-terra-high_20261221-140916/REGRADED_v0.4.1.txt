@@ -1,0 +1,2 @@
+Graded with v0.4. Three failures (D1 r0, D1 r1, C1 r1) were grader false negatives, fixed in v0.4.1.
+Re-graded by replaying the saved actions: 39/39 cases, 24/24 pairs. See docs/ENV_SPEC.md changelog.

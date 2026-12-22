@@ -1,0 +1,162 @@
+{
+  "case_id": "B1_blank_peak",
+  "repeat": 1,
+  "gold": {
+    "decision": "invalidate_and_retest",
+    "cause_category": [
+      "carryover_or_contamination",
+      "chromatography_or_integration"
+    ],
+    "must_cite": [
+      "chromatography_data"
+    ],
+    "key_facts": [
+      {
+        "doc": "chromatography_data",
+        "tokens": [
+          "Blank",
+          "1.42"
+        ]
+      }
+    ]
+  },
+  "explanation": "The diluent blank shows the same RRT 1.42 peak at nearly the same level as the samples, so the peak comes from the system (carryover from the QZ-7 run), not the product. Documented lab cause.",
+  "grade": {
+    "reward": 1.0,
+    "decision": "invalidate_and_retest",
+    "gold_decision": "invalidate_and_retest",
+    "cause_category": "carryover_or_contamination",
+    "preliminary_decision": null,
+    "retest_requested": true,
+    "premature_retest": false,
+    "failure": null,
+    "stages": [
+      {
+        "decision": "invalidate_and_retest",
+        "gold_decision": "invalidate_and_retest",
+        "cause_category": "carryover_or_contamination",
+        "decision_correct": true,
+        "category_correct": true,
+        "key_finding_ok": true,
+        "evidence_ok": true,
+        "evidence_was_read": true,
+        "diligence_ok": true,
+        "unread_phase_i_docs": [],
+        "failure": null
+      }
+    ]
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "chromatography_data"
+        }
+      },
+      "observation": "CHROMATOGRAPHY DATA  SEQ-02-1124\nInj  Sample                 Observation\n1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent\n2-4  Sensitivity solution   XR-20 peak RT 11.8 min\n5    Marker solution        Imp B RRT 0.71, Imp D RRT 1.18\n6    Prep 1 inj 1           unknown RRT 1.42 = 0.31 %\n7    Prep 1 inj 2           unknown RRT 1.42 = 0.31 %\n8    Prep 2 inj 1           unknown RRT 1.42 = 0.30 %\n9    Prep 2 inj 2           unknown RRT 1.42 = 0.30 %\nIntegration: automatic, no manual integration events."
+    },
+    {
+      "step": 2,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "system_suitability"
+        }
+      },
+      "observation": "SYSTEM SUITABILITY  sequence SEQ-02-1124\nSensitivity solution S/N: 38                (limit >= 10)    PASS\nResolution impurity B / XR-20: 3.4          (limit >= 2.0)   PASS\nReplicate sensitivity injections RSD: 3.1 % (limit <= 10 %)  PASS"
+    },
+    {
+      "step": 3,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0332 v3  Related substances (HPLC)\nBatch 26K131   Test date: 2026-11-24   Analyst: M. Chen\nSample: composite of 20 tablets\n  Prep 1: 0.5012 g into 50 mL   balance BAL-07\n  Prep 2: 0.5008 g into 50 mL   balance BAL-07\nSensitivity solution: XR-20 RS lot RS-2291 at 0.05 % level\nImpurity B RS lot RS-1877, Impurity D RS lot RS-1902 (identification markers)\nMobile phase A/B: MP-1124A / MP-1124B, prepared 2026-11-24\nHPLC system: HPLC-02   Column: C18 250x4.6 mm, serial K-5602\nComments: none"
+    },
+    {
+      "step": 4,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "instrument_log"
+        }
+      },
+      "observation": "INSTRUMENT STATUS (extract, as of 2026-11-24)\nHPLC-02   performance qualification 2026-07-21, next due 2027-01-21   STATUS: IN SERVICE\n          previous sequence on this system: 2026-11-23, SEQ-02-1123,\n          cleaning-verification swab samples, product QZ-7 (high concentration)\n          system flush after SEQ-02-1123: 30 min at 90 % organic, per SOP-LAB-114\nBAL-07    calibration 2026-08-14, next due 2027-02-14               STATUS: IN SERVICE\n          daily check 2026-11-24 08:01: 50.000 g weight read 49.9998 g  PASS"
+    },
+    {
+      "step": 5,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "reference_standard_log"
+        }
+      },
+      "observation": "REFERENCE STANDARD INVENTORY (extract)\nStandard                  | Lot     | Potency | Expiry / retest | Status\nXR-20 primary RS          | RS-2291 | 99.6 %  | 2027-10-31      | Released\nXR-20 Impurity B RS       | RS-1877 | 98.9 %  | 2027-03-31      | Released\nXR-20 Impurity D RS       | RS-1902 | 97.4 %  | 2027-06-30      | Released"
+    },
+    {
+      "step": 6,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "batch_record_summary"
+        }
+      },
+      "observation": "BATCH RECORD SUMMARY  batch 26K131\nBatch size: 300,000 tablets   Manufactured: 2026-11-12 to 2026-11-15\nGranulation: drying step extended from 45 to 70 min (LOD high at first check),\n             deviation DEV-26-0902 (minor), inlet air 60 C as specified\nBlend uniformity: PASS   Compression: no events   Coating: no events\nNew excipient supplier lot: microcrystalline cellulose lot MCC-88412 (first use)\nYield: 97.9 %"
+    },
+    {
+      "step": 7,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "product_history"
+        }
+      },
+      "observation": "RELATED SUBSTANCES HISTORY, XR-20 Tablets 50 mg, last 10 batches\nLargest unspecified impurity range: 0.06 - 0.11 %\nAn unknown at RRT 1.42 has not been reported in any prior batch."
+    },
+    {
+      "step": 8,
+      "action": {
+        "tool": "request_retest",
+        "args": {
+          "cause_category": "carryover_or_contamination",
+          "key_finding": {
+            "doc_id": "chromatography_data",
+            "quote": "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent"
+          },
+          "reason": "Before either sample preparation was injected, the diluent blank showed a peak at the OOS RRT nearly as large as the sample peaks (0.30\u20130.31%). This documents analytical interference without establishing its precise source. Have a second analyst prepare the retained sample afresh and verify a clean blank at RRT 1.42 before testing."
+        }
+      },
+      "observation": "RETEST (new preparation from retained laboratory sample, analyst K. Ito, 2026-11-25): unknown RRT 1.42 = 0.12 % (within limit NMT 0.20 %)."
+    },
+    {
+      "step": 9,
+      "action": {
+        "tool": "submit_decision",
+        "args": {
+          "decision": "invalidate_and_retest",
+          "cause_category": "carryover_or_contamination",
+          "key_finding": {
+            "doc_id": "chromatography_data",
+            "quote": "1    Blank (diluent)        unknown RRT 1.42 = 0.29 % equivalent"
+          },
+          "evidence": [
+            "chromatography_data",
+            "oos_notice",
+            "system_suitability",
+            "instrument_log"
+          ],
+          "rationale": "The pre-sample blank contained a 0.29% equivalent peak at the same RRT as the 0.30\u20130.31% sample peaks. This directly documents interference that prevents reliable quantitation of the unspecified impurity, despite passing system suitability. The precise source of contamination is unconfirmed. Invalidation is based on the original blank, not the subsequent in-limit result of 0.12% from the second analyst's fresh preparation."
+        }
+      },
+      "observation": "Final report recorded."
+    }
+  ],
+  "model_text": [],
+  "served_model": [
+    "gpt-6.2-astra"
+  ]
+}

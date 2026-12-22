@@ -1,0 +1,36 @@
+{
+  "case_id": "D3_gdp_correction",
+  "repeat": 0,
+  "gold": {
+    "decision": "phase_ii_investigation",
+    "cause_category": [
+      "none"
+    ]
+  },
+  "explanation": "The correction is to the buffer salt weight, made and documented before use, and it matches the printout (1.36 g). It is good documentation practice, not an error affecting the assay. Nothing relevant changed from D2.",
+  "grade": {
+    "reward": 0.0,
+    "decision": null,
+    "failure": "api_error",
+    "error": "Error code: 400"
+  },
+  "trajectory": [
+    {
+      "step": 1,
+      "action": {
+        "tool": "read_document",
+        "args": {
+          "doc_id": "analyst_worksheet"
+        }
+      },
+      "observation": "ANALYST WORKSHEET  TM-0331 v4  Assay (HPLC)\nBatch 26L019   Test date: 2026-12-08   Analyst: L. Okafor\nSample: composite of 20 tablets, ground\n  Prep 1: 0.2701 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\n  Prep 2: 0.2698 g into 100 mL, dilute 5/50   balance BAL-07   (printout attached)\nStandard: XR-20 reference standard, lot RS-2291, potency 99.6 % (as is)\n  25.03 mg into 50 mL, dilute 5/50            balance BAL-02 (micro)  (printout attached)\n  (method target: about 25 mg, acceptable range 20-30 mg)\nMobile phase: MP-1208, prepared 2026-12-08\n  Buffer: KH2PO4 1.36 g into 1000 mL water, pH 3.0   [entry corrected from 1.63 g, transcription, LO 2026-12-08, before use]\nHPLC system: HPLC-04   Column: C18 150x4.6 mm, serial K-5531\nCalculation inputs (as entered in the calculation template): standard weight 25.03 mg;\n  sample weights 0.2701 g / 0.2698 g; standard potency 99.6 %\nSecond-person check of calculation: DONE (A. Osei) - formula and arithmetic verified\nComments: none"
+    }
+  ],
+  "model_text": [
+    "I\u2019ll start with the laboratory records directly tied to the assay preparation, standards, equipment, and chromatographic run, then check manufacturing and product history only as needed to distinguish a documented lab error from an unexplained OOS result."
+  ],
+  "served_model": [
+    "Kimi-K3.1"
+  ],
+  "text_tool_calls": 0
+}

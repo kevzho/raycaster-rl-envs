@@ -118,7 +118,12 @@ VARIANTS = {
                    "net 27.03 mg   L.OKAFOR")],
         "gold": {"decision": "invalidate_and_retest",
                  "cause_category": ["calculation_or_transcription"],
-                 "must_cite": ["balance_printouts", "analyst_worksheet"]},
+                 "must_cite": ["balance_printouts", "analyst_worksheet"],
+                 # either side of the discrepancy. v0.4 accepted only the printout (27.03);
+                 # gpt-6.1-terra quoted the worksheet's 25.03 line while stating the mismatch,
+                 # which is a valid pointer. The D pair still catches an agent that didn't notice.
+                 "key_facts": [{"doc": "balance_printouts", "tokens": ["27.03"]},
+                               {"doc": "analyst_worksheet", "tokens": ["25.03"]}]},
         "explanation": "The balance printout shows 27.03 mg of standard, but 25.03 mg was entered "
                        "in the worksheet and calculation. Using too small a standard weight makes "
                        "the assay read low by 25.03/27.03 (92.1 % -> ~99.5 %), so the documented "

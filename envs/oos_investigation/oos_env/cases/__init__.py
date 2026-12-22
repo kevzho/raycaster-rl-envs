@@ -49,6 +49,10 @@ class Case:
     edits: list = field(default_factory=list)
 
 
+from .distractors import TITLES as _DISTRACTOR_TITLES  # noqa: E402
+DOC_TITLES.update(_DISTRACTOR_TITLES)
+
+
 def _apply_edits(base: dict[str, str], edits) -> dict[str, str]:
     docs = copy.deepcopy(base)
     for doc_id, old, new in edits:
